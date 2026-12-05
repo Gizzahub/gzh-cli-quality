@@ -29,7 +29,8 @@ vet: ## Run go vet
 quality: fmt format-md-check mdformat-install-test markdown-selector-test bench-g2-test lint test ## Run all quality checks (fmt + Markdown check + installer/selector regression + lint + test)
 	@echo "✅ All quality checks passed"
 
-check: vet lint ## Quick check (vet + lint, no tests)
+check: ## Quick vet and lint checks with DVA
+	dva ci check
 	@echo "✅ Quick checks passed"
 
 # ==============================================================================

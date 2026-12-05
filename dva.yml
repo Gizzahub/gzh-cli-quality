@@ -1,0 +1,17 @@
+ci:
+  profiles:
+    check:
+      description: Quick vet and lint checks
+      timeout: 15m
+      steps:
+        - name: vet
+          run: make vet
+        - name: lint
+          run: make lint
+          depends_on: [vet]
+    github-test:
+      description: GitHub Actions Go race tests with coverage
+      timeout: 25m
+      steps:
+        - name: test
+          run: go test -v -race -coverprofile coverage.out ./...
