@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "contract": {
+    "repository": "engineering-definer",
+    "revision": "64a4da3660154552502cfc3eba020145253671bd"
+  },
+  "modules": [
+    "applications",
+    "go"
+  ],
+  "components": [
+    {
+      "id": "gz-quality",
+      "type": "cli",
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "id": "gzh-cli-quality",
+      "type": "library",
+      "languages": [
+        "go"
+      ]
+    }
+  ],
+  "verification": {
+    "go": {
+      "build": {
+        "command": "make build"
+      },
+      "static": {
+        "command": "make lint"
+      },
+      "structure": {
+        "command": "go build ./..."
+      },
+      "test": {
+        "command": "make test"
+      }
+    }
+  }
+}
