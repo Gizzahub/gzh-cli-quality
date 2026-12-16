@@ -1,17 +1,54 @@
 ci:
+  contract: standard
+  checks:
+    vet:
+      run: "make vet"
+    lint:
+      run: "make lint"
+    test:
+      run: "go test -v -race -coverprofile coverage.out ./..."
+    staged-diff:
+      run: "git diff --cached --check"
+  dev:
+    timeout: 5m
+    steps:
+      - uses: vet
+  commit:
+    timeout: 5m
+    steps:
+      - uses: staged-diff
+      - uses: vet
+        depends_on: [staged-diff]
+  integrate:
+    timeout: 15m
+    steps:
+      - uses: vet
+      - uses: lint
+        depends_on: [vet]
+  full:
+    timeout: 40m
+    steps:
+      - uses: vet
+      - uses: lint
+        depends_on: [vet]
+      - uses: test
+        depends_on: [lint]
   profiles:
     check:
-      description: Quick vet and lint checks
+      description: "Quick vet and lint checks"
       timeout: 15m
       steps:
-        - name: vet
-          run: make vet
-        - name: lint
-          run: make lint
+        - uses: vet
+        - uses: lint
           depends_on: [vet]
     github-test:
-      description: GitHub Actions Go race tests with coverage
+      description: "GitHub Actions Go race tests with coverage"
       timeout: 25m
       steps:
-        - name: test
-          run: go test -v -race -coverprofile coverage.out ./...
+        - uses: test
+    context:
+      description: Check resolved documentation references with local CE and DVA
+      timeout: 1m
+      steps:
+        - name: context
+          run: dva manifest --json | ce validate context . --dva-manifest - --strict --json
