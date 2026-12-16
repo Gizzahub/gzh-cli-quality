@@ -26,6 +26,7 @@ ci:
       - uses: lint
         depends_on: [vet]
   full:
+    admission: {mode: when-policy-configured, class: heavy, priority: background, wait_timeout: 5m}
     timeout: 40m
     steps:
       - uses: vet
