@@ -31,7 +31,7 @@ profile requires CE and checks resolved documentation references locally.
 
 **Binary**: `gz-quality`
 **Module**: `github.com/Gizzahub/gzh-cli-quality`
-**Go Version**: 1.26+ (development toolchain: 1.27.4; see `go.mod`)
+**Go Version**: 1.26+ (see the `toolchain` directive in `go.mod` for development and CI)
 **Architecture**: Quality analysis CLI (Cobra-based)
 
 ### Core Principles
