@@ -3,7 +3,6 @@
 <div align="center">
 
 [![Go Version](https://img.shields.io/badge/Go-1.24-blue.svg)](https://golang.org/doc/go1.24)
-[![Coverage](https://img.shields.io/badge/coverage-76.2%25-brightgreen.svg)](./coverage.html)
 [![Benchmarks](https://github.com/Gizzahub/gzh-cli-quality/workflows/Benchmarks/badge.svg)](https://github.com/Gizzahub/gzh-cli-quality/actions/workflows/benchmarks.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
