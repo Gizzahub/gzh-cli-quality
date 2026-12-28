@@ -25,30 +25,13 @@ $ gz-quality version
 bash: gz-quality: command not found
 ```
 
-**원인**: `$PATH`에 Go bin 디렉토리가 없음
-
-**해결 방법**:
+먼저 설치 방식과 명령 이름을 확인합니다. 현재 Go 패키지로 설치하면 `quality`,
+Make로 설치하면 `gz-quality`입니다. [설치 가이드](01-installation.md)에서 설치 디렉터리와
+PATH 설정을 확인한 뒤 해당 명령으로 버전을 조회합니다.
 
 ```bash
-# 1. Go bin 경로 확인
-go env GOPATH
-# 출력: /Users/username/go (또는 /home/username/go)
-
-# 2. PATH에 추가 (bash 사용자)
-echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.bashrc
-source ~/.bashrc
-
-# 2. PATH에 추가 (zsh 사용자)
-echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.zshrc
-source ~/.zshrc
-
-# 3. 확인
-gz-quality version
-```
-
-**대안**: 절대 경로로 실행
-```bash
-$(go env GOPATH)/bin/gz-quality version
+command -v quality
+quality --version
 ```
 
 ---
@@ -89,26 +72,15 @@ export PATH=$PATH:/usr/local/go/bin
 
 ### Q3: 특정 버전 설치 실패
 
-**증상**:
-```bash
-$ go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.0
-go: github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.0: invalid version
-```
-
-**원인**: 존재하지 않는 버전 태그
-
-**해결 방법**:
+`invalid version`이면 태그 존재 여부를 먼저 확인합니다.
 
 ```bash
-# 1. 사용 가능한 버전 확인
 git ls-remote --tags https://github.com/Gizzahub/gzh-cli-quality.git
-
-# 2. 최신 버전 설치
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-
-# 3. 특정 커밋 설치
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@commit-hash
 ```
+
+태그가 있어도 해당 버전에 요청한 패키지가 없으면 설치가 실패합니다.
+[Go Install](../../README.md#go-install)에서 태그와 패키지 경로를 함께 확인하세요.
+커밋을 지정할 때도 그 커밋에 있는 패키지 경로를 사용합니다.
 
 ---
 
@@ -133,18 +105,9 @@ gz-quality analyze
 # 2. 필요한 도구 설치
 gz-quality install
 
-# 3. 특정 도구 수동 설치
-# Go 도구
-go install mvdan.cc/gofumpt@latest
-go install golang.org/x/tools/cmd/goimports@latest
-go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
-
-# Python 도구
-pip install black ruff pylint
-
-# JavaScript 도구
-npm install -g prettier eslint typescript
 ```
+
+특정 도구만 필요하면 [언어별 도구 설치](01-installation.md#품질-도구-설치)를 참조하세요.
 
 ---
 
@@ -557,44 +520,16 @@ gz-quality run --verbose
 
 ### Q18: GitHub Actions에서 도구를 찾지 못함
 
-**증상**:
-```yaml
-# GitHub Actions 로그
-Error: gofumpt: command not found
-```
-
-**해결 방법**:
+`gofumpt: command not found`라면 CLI와 별개로 검사 도구가 필요한 경우입니다.
+[워크플로 설정](07-migration.md#ci-quality-workflow)에서 Go와 CLI를 설치한 뒤 검사 전에
+아래 단계를 추가합니다. Go 설치 경로를 직접 지정했다면 그 디렉터리를
+`GITHUB_PATH`에 기록해 다음 단계에서도 찾을 수 있도록 합니다.
 
 ```yaml
-# .github/workflows/quality.yml
-name: Quality Check
-
-on: [push, pull_request]
-
-jobs:
-  quality:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.24'
-
-      # 중요: Go bin을 PATH에 추가
-      - name: Add Go bin to PATH
-        run: echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
-
-      - name: Install gz-quality
-        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-
-      # 도구 설치
-      - name: Install tools
-        run: gz-quality install
-
-      - name: Run quality check
-        run: gz-quality check --since origin/${{ github.base_ref }}
+- name: Install Go formatter
+  run: quality install gofumpt
+- name: Verify formatter on PATH
+  run: command -v gofumpt
 ```
 
 ---
@@ -660,14 +595,14 @@ Error: permission denied
 
 ```dockerfile
 # Dockerfile
-FROM golang:1.24-alpine
+FROM golang:1.27.3-alpine
 
 # 비root 사용자 생성
 RUN addgroup -g 1000 appuser && \
     adduser -D -u 1000 -G appuser appuser
 
-# gz-quality 설치
-RUN go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+RUN apk add --no-cache git
+RUN go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@v0.2.2
 
 # 사용자 전환
 USER appuser
@@ -676,10 +611,10 @@ USER appuser
 WORKDIR /app
 
 # 실행
-CMD ["gz-quality", "run"]
+CMD ["quality", "run"]
 ```
 
-```bash
+```yaml
 # Docker Compose
 services:
   quality:
@@ -726,10 +661,9 @@ go clean -cache -modcache
 
 # golangci-lint 캐시
 golangci-lint cache clean
-
-# 재설치
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
 ```
+
+재설치가 필요하면 [설치 가이드](01-installation.md)에서 기존과 같은 설치 방식과 명령 이름을 선택합니다.
 
 ### 5단계: 이슈 리포트
 

@@ -18,27 +18,9 @@ git clone https://github.com/Gizzahub/gzh-cli-quality.git
 cd gzh-cli-quality
 ```
 
-### 의존성 설치
-
-```bash
-go mod download
-```
-
 ### 빌드 및 테스트
 
-```bash
-# 빌드
-make build
-
-# 테스트 실행
-make test
-
-# 린트 실행
-make lint
-
-# 전체 품질 검사
-make quality
-```
+[프로젝트 빌드](README.md#프로젝트-빌드)에 따라 의존성을 받고 빌드 및 테스트를 실행합니다.
 
 ## 개발 워크플로우
 
@@ -58,19 +40,7 @@ git checkout -b fix/your-bug-fix
 
 ### 3. 품질 검사
 
-```bash
-# 포매팅
-go fmt ./...
-
-# 린트
-make lint
-
-# 테스트
-make test
-
-# 전체 품질 검사
-make quality
-```
+커밋 전 [프로젝트 빌드](README.md#프로젝트-빌드)의 전체 품질 검사를 실행합니다.
 
 ### 4. 커밋
 

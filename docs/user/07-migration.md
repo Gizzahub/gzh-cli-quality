@@ -74,24 +74,14 @@ ______________________________________________________________________
 
 #### After: gz-quality 사용
 
-```bash
-# .github/workflows/ci.yml
-- name: Install gz-quality
-  run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-
-- name: Run quality checks
-  run: gz-quality check --since ${{ github.event.pull_request.base.sha }}
-```
-
-**장점:** 모든 언어 자동 감지 및 체크
+[GitHub Actions 예시](#ci-quality-workflow)는 Go로 설치한 `quality` 하나로 여러 언어를 검사합니다.
 
 #### 마이그레이션 단계
 
 **Step 1: gz-quality 설치**
 
-```bash
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-```
+[설치 가이드](01-installation.md)에서 설치 방식을 선택하세요. 로컬 예시의 `gz-quality`는
+Make로 설치한 이름입니다. Go로 설치한 경우에는 `quality`를 사용합니다.
 
 **Step 2: 기존 .golangci.yml 유지**
 
@@ -119,6 +109,8 @@ gz-quality run
 
 **Step 4: CI/CD 업데이트**
 
+[워크플로 예시](#ci-quality-workflow)대로 Go와 CLI를 설치하고 검사 단계를 바꿉니다.
+
 ```diff
 # .github/workflows/ci.yml
 - - name: Run golangci-lint
@@ -128,8 +120,7 @@ gz-quality run
 
 + - name: Run quality checks
 +   run: |
-+     go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-+     gz-quality check --since main
++     quality check
 ```
 
 ______________________________________________________________________
@@ -520,46 +511,9 @@ jobs:
 - 각 job마다 checkout 필요
 - 설정 중복
 
-#### After: GitHub Actions (통합)
+#### CI quality workflow
 
-```yaml
-# .github/workflows/quality.yml
-name: Quality Checks
-
-on: [push, pull_request]
-
-jobs:
-  quality:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: '1.24'
-
-      - name: Install gz-quality
-        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-
-      - name: Run quality checks
-        run: |
-          BASE_SHA=${{ github.event.pull_request.base.sha || 'main' }}
-          gz-quality check --since $BASE_SHA --report json --output quality-report.json
-
-      - name: Upload report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: quality-report
-          path: quality-report.json
-```
-
-**장점:**
-
-- 단일 job, 빠른 실행
-- 한 번의 checkout
-- 통합 리포트
+아래 GitHub Actions 예시는 체크아웃, 설치, 검사와 보고서 업로드를 한 작업으로 묶습니다. 기존 브랜치 이름에 맞춰 이벤트 필터를 조정하세요.
 
 #### 마이그레이션 단계
 
@@ -584,28 +538,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # Full history for --since
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version: '1.27.3'
 
-      - name: Install gz-quality
-        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+      - name: Install quality
+        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@v0.2.2
 
-      - name: Run quality checks
-        run: |
-          if [ "${{ github.event_name }}" == "pull_request" ]; then
-            BASE_SHA=${{ github.event.pull_request.base.sha }}
-          else
-            BASE_SHA="${{ github.event.before }}"
-          fi
-          gz-quality check --since $BASE_SHA
-
-      - name: Generate report
-        if: always()
-        run: gz-quality check --report json --output quality-report.json
+      - name: Check quality and generate report
+        run: quality check --report json --output quality-report.json
 
       - name: Upload report
         if: always()
@@ -633,14 +575,14 @@ EOF
 # .gitlab-ci.yml
 quality:
   stage: test
-  image: golang:1.24
+  image: golang:1.27.3
   before_script:
-    - go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+    - go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@v0.2.2
   script:
-    - gz-quality check --since $CI_MERGE_REQUEST_TARGET_BRANCH_SHA
+    - quality check --report json --output quality-report.json
   artifacts:
-    reports:
-      junit: quality-report.json
+    paths:
+      - quality-report.json
     when: always
 ```
 
