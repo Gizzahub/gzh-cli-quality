@@ -24,11 +24,13 @@ GZ_QUALITY_FLAGS=${GZ_QUALITY_FLAGS:-"--staged"}
 
 echo -e "${BLUE}🔍 Running gzh-cli-quality pre-commit hook...${NC}"
 
-# Check if gz-quality is installed
+# Check the same executable that the hook will invoke
 if ! command -v "$GZ_QUALITY_CMD" &> /dev/null; then
-    echo -e "${RED}❌ gz-quality not found in PATH${NC}"
+    echo -e "${RED}❌ ${GZ_QUALITY_CMD} not found in PATH${NC}"
     echo -e "${YELLOW}Install it with:${NC}"
-    echo -e "  go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest"
+    echo "  go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest"
+    echo "  export GZ_QUALITY_CMD=quality"
+    echo "  Keep the Go binary directory on PATH and export this variable in the environment that runs Git."
     exit 1
 fi
 
@@ -41,13 +43,13 @@ fi
 # Run gz-quality
 echo -e "${BLUE}Running: $GZ_QUALITY_CMD $GZ_QUALITY_MODE $GZ_QUALITY_FLAGS${NC}"
 
-if $GZ_QUALITY_CMD $GZ_QUALITY_MODE $GZ_QUALITY_FLAGS; then
+if "$GZ_QUALITY_CMD" "$GZ_QUALITY_MODE" $GZ_QUALITY_FLAGS; then
     echo -e "${GREEN}✅ Quality check passed!${NC}"
     exit 0
 else
     echo -e "${RED}❌ Quality check failed${NC}"
     echo -e "${YELLOW}Fix the issues above or use:${NC}"
     echo -e "  git commit --no-verify  ${YELLOW}(to skip this check)${NC}"
-    echo -e "  gz-quality run --staged --fix  ${YELLOW}(to auto-fix formatting)${NC}"
+    echo -e "  $GZ_QUALITY_CMD run --staged --fix  ${YELLOW}(to auto-fix formatting)${NC}"
     exit 1
 fi

@@ -2,7 +2,6 @@
 
 <div align="center">
 
-[![Go Version](https://img.shields.io/badge/Go-1.24-blue.svg)](https://golang.org/doc/go1.24)
 [![Benchmarks](https://github.com/Gizzahub/gzh-cli-quality/workflows/Benchmarks/badge.svg)](https://github.com/Gizzahub/gzh-cli-quality/actions/workflows/benchmarks.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -248,8 +247,8 @@ gz-quality tool ruff --fix
 #### 실전 가이드
 
 - [사용 예제](./docs/user/02-examples.md) - 실전 워크플로우 패턴
-- **[Migration Guide](./docs/user/07-migration.md)** 🔄 - 기존 도구에서 전환하기 (837줄)
-- **[Cookbook](./docs/user/08-cookbook.md)** 📚 - 10가지 실전 레시피 (1143줄)
+- **[Migration Guide](./docs/user/07-migration.md)** 🔄 - 기존 도구에서 전환하기
+- **[Cookbook](./docs/user/08-cookbook.md)** 📚 - 10가지 실전 레시피
 - [CI/CD 통합](./docs/integration/CI_INTEGRATION.md) - GitHub Actions, GitLab CI, CircleCI
 - [Pre-commit Hooks](./docs/integration/PRE_COMMIT_HOOKS.md) - 커밋 전 자동 검사
 - [멀티 리포지토리](./docs/integration/MULTI_REPO_WORKFLOWS.md) - 대규모 프로젝트
@@ -322,13 +321,13 @@ gz-quality version
 
 ### 런타임
 
-- Go 1.24.0+
+- Go 도구를 실행할 때 해당 도구에 맞는 Go 환경 필요
 - Git 2.0+
 - 각 언어별 품질 도구 (자동 설치 지원: `gz-quality install`)
 
 ### 개발 환경
 
-- Go 1.24.0+
+- Go 버전과 toolchain은 [go.mod](go.mod) 참조
 - Make
 - golangci-lint (선택사항, `make lint` 실행시 필요)
 

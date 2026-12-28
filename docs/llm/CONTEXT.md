@@ -6,7 +6,7 @@
 It integrates 11+ formatters and linters into a single CLI, providing unified quality checks across Go, Python, JavaScript/TypeScript, and Rust projects.
 
 **Repository**: https://github.com/Gizzahub/gzh-cli-quality
-**Language**: Go 1.24+
+**Language**: Go (see [go.mod](../../go.mod))
 **License**: MIT
 **Version**: 0.1.1
 
@@ -393,9 +393,9 @@ repos:
 ```yaml
 - name: Quality Check
   run: |
-    go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-    gz-quality install
-    gz-quality check --since origin/${{ github.base_ref }}
+    go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
+    quality install
+    quality check --since origin/${{ github.base_ref }}
 ```
 
 **GitLab CI**:
@@ -403,9 +403,9 @@ repos:
 ```yaml
 quality:
   script:
-    - go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-    - gz-quality install
-    - gz-quality check --since $CI_MERGE_REQUEST_DIFF_BASE_SHA
+    - go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
+    - quality install
+    - quality check --since $CI_MERGE_REQUEST_DIFF_BASE_SHA
 ```
 
 ### Go Package API
@@ -511,7 +511,7 @@ ______________________________________________________________________
 
 ### Entry Points
 
-- `cmd/gz-quality/main.go`: CLI entry point
+- [cmd/quality/main.go](../../cmd/quality/main.go): CLI entry point
 - `quality.go`: Main orchestration logic
 
 ### Core Packages
@@ -635,4 +635,4 @@ ______________________________________________________________________
 
 **Last Updated**: 2025-12-01
 **Version**: 0.1.1
-**Go Version**: 1.24+
+**Go Version**: See [go.mod](../../go.mod) for source requirements.

@@ -968,28 +968,28 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version: 'stable'
 
-      - name: Install gz-quality
+      - name: Install quality
         run: |
-          go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+          go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
           echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
 
       - name: Install tools
-        run: gz-quality install
+        run: quality install
 
       - name: Quality Check
         run: |
           if [ "${{ github.event_name }}" == "pull_request" ]; then
-            gz-quality check --since origin/${{ github.base_ref }}
+            quality check --since origin/${{ github.base_ref }}
           else
-            gz-quality check
+            quality check
           fi
 
       - name: Generate Report
         if: always()
         run: |
-          gz-quality check --report json --output quality-report.json
+          quality check --report json --output quality-report.json
 
       - name: Upload Report
         if: always()
@@ -1006,19 +1006,19 @@ ______________________________________________________________________
 **Dockerfile**:
 
 ```dockerfile
-FROM golang:1.24-alpine AS builder
+FROM golang:alpine AS builder
 
-# Install gz-quality
-RUN go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+# Install quality
+RUN go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
 
 FROM alpine:latest
-COPY --from=builder /go/bin/gz-quality /usr/local/bin/
+COPY --from=builder /go/bin/quality /usr/local/bin/
 
 # Install runtime dependencies
 RUN apk add --no-cache git
 
 WORKDIR /workspace
-ENTRYPOINT ["gz-quality"]
+ENTRYPOINT ["quality"]
 CMD ["run"]
 ```
 

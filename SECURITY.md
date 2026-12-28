@@ -55,17 +55,14 @@ When using gzh-cli-quality:
 
 ### 1. Keep Updated
 
-Always use the latest version:
-
-```bash
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-```
+Follow the [installation guide](docs/user/01-installation.md) to update the CLI.
+Use `quality` for a Go installation and `gz-quality` for a Make installation.
 
 ### 2. Review Tool Output
 
 - Carefully review changes made by `--fix` flag before committing
 - Use `--dry-run` to preview execution plan
-- Verify tool versions: `gz-quality version`
+- Verify tool versions: `quality version` or `gz-quality version`, depending on the installation
 
 ### 3. Configuration Security
 

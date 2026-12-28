@@ -4,7 +4,7 @@ gzh-cli-quality를 처음 사용하시나요? 이 가이드를 따라 5분 안�
 
 ## 사전 요구사항
 
-- Go 1.24.0 이상 설치
+- [설치 가이드](01-installation.md)의 Go 요구사항 확인
 - Git 2.0 이상 설치
 - 체크할 프로젝트 (Go/Python/JavaScript/TypeScript/Rust)
 
@@ -12,39 +12,9 @@ ______________________________________________________________________
 
 ## 1단계: 설치 (1분)
 
-### 방법 1: Go Install (권장)
-
-````bash
-# 최신 안정 버전 설치
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-
-# 설치 확인
-gz-quality version
-```bash
-
-### 방법 2: 소스에서 빌드
-
-```bash
-# 리포지토리 클론
-git clone https://github.com/Gizzahub/gzh-cli-quality.git
-cd gzh-cli-quality
-
-# 빌드
-make build
-
-# 바이너리는 build/gz-quality에 생성됨
-./build/gz-quality version
-```bash
-
-### 설치 확인
-
-```bash
-# 명령어가 실행되면 설치 성공
-gz-quality version
-
-# 출력 예시:
-# gzh-cli-quality v0.1.1
-```bash
+[설치 가이드](01-installation.md)에서 설치 방법을 선택하고 실행 파일 디렉터리를 PATH에 추가합니다.
+아래 예시는 소스에서 `make install`로 설치한 `gz-quality`를 사용합니다.
+`go install`로 설치했다면 예시의 `gz-quality` 대신 `quality`를 실행합니다.
 
 **문제 발생 시**: [문제 해결 가이드](./05-troubleshooting.md#설치-문제) 참조
 
@@ -60,10 +30,10 @@ cd /path/to/your/project
 
 # 프로젝트 분석 (어떤 도구가 필요한지 확인)
 gz-quality analyze
-```bash
+```
 
 **출력 예시**:
-```bash
+```text
 📊 프로젝트 분석 결과
 
 감지된 언어:
@@ -78,7 +48,7 @@ gz-quality analyze
   Python:
     ✓ black (설치됨)
     ✗ ruff (미설치)
-```bash
+```
 
 ### 필요한 도구 설치
 
@@ -89,7 +59,7 @@ gz-quality install
 # 또는 특정 도구만 설치
 gz-quality install golangci-lint
 gz-quality install ruff
-```bash
+```
 
 ### 첫 품질 검사
 
@@ -99,7 +69,7 @@ gz-quality run
 
 # 상세 출력 보기
 gz-quality run --verbose
-```bash
+```
 
 **출력 예시**:
 ```python
@@ -114,7 +84,7 @@ gz-quality run --verbose
     main.py:18:1 error: missing docstring (D100)
     config.py:5:80 warning: line too long (E501)
 ✨ 완료: 2.4s, 23 files, 3 issues
-```bash
+```
 
 ---
 
@@ -131,7 +101,7 @@ git add README.md
 
 # staged 파일만 검사
 gz-quality run --staged
-```bash
+```
 
 ### 자동 수정 적용
 
@@ -144,14 +114,14 @@ git add .
 
 # 린팅만 검사 (수정 없이)
 gz-quality check --staged
-```bash
+```
 
 ### 커밋
 
 ```bash
 # 이슈가 없으면 커밋
 git commit -m "docs: update README"
-```bash
+```
 
 ---
 
@@ -172,7 +142,7 @@ gz-quality check --changed
 # 4. 커밋
 git add .
 git commit -m "feat: add new feature"
-```bash
+```
 
 ### 패턴 2: PR 전 전체 검사
 
@@ -182,7 +152,7 @@ gz-quality check --since main
 
 # 리포트 생성 (CI/CD 용)
 gz-quality check --since main --report json --output quality-report.json
-```bash
+```
 
 ### 패턴 3: 특정 도구만 실행
 
@@ -195,7 +165,7 @@ gz-quality tool ruff
 
 # golangci-lint에 추가 옵션 전달
 gz-quality tool golangci-lint -- --enable-all
-```bash
+```
 
 ---
 
@@ -208,7 +178,7 @@ gz-quality tool golangci-lint -- --enable-all
 gz-quality init
 
 # .gzquality.yml 파일이 생성됨
-```yaml
+```
 
 ### 기본 설정 예시
 
@@ -229,7 +199,7 @@ exclude:
   - "vendor/**"
   - "node_modules/**"
   - ".git/**"
-```bash
+```
 
 **설정 상세**: [설정 가이드](./03-configuration.md) 참조
 
@@ -255,7 +225,7 @@ chmod +x pre-commit
 # 테스트
 git add .
 git commit -m "test"  # 자동으로 품질 검사 실행
-```bash
+```
 
 **상세 가이드**: [Pre-commit Hooks](../integration/PRE_COMMIT_HOOKS.md) 참조
 
@@ -265,7 +235,7 @@ git commit -m "test"  # 자동으로 품질 검사 실행
 
 ### 일반적인 개발 워크플로우
 
-````
+```
 
 ┌─────────────────────────────────────────────────────────────────┐
 │ 개발 → 커밋 워크플로우 │
@@ -379,10 +349,9 @@ $ git commit -m "message"
 ### 도움이 필요하신가요?
 
 - 💬 [GitHub Issues](https://github.com/Gizzahub/gzh-cli-quality/issues)
-- 📚 [전체 문서](../../README.md#문서)
+- 📚 [전체 문서](../../README.md)
 - ❓ [FAQ](./06-faq.md)
 
 ---
 
 **팁**: `gz-quality --help` 명령어로 언제든지 도움말을 볼 수 있습니다.
-```

@@ -240,22 +240,22 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version: 'stable'
 
-      - name: Install gz-quality
-        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+      - name: Install quality
+        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
 
       - name: Run quality checks
         run: |
           if [ "${{ github.event_name }}" == "pull_request" ]; then
-            gz-quality check --since ${{ github.event.pull_request.base.sha }}
+            quality check --since ${{ github.event.pull_request.base.sha }}
           else
-            gz-quality check
+            quality check
           fi
 
       - name: Generate report
         if: always()
-        run: gz-quality check --report json --output quality-report.json
+        run: quality check --report json --output quality-report.json
 
       - name: Upload report
         if: always()
@@ -622,16 +622,16 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version: 'stable'
 
-      - name: Install gz-quality
-        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+      - name: Install quality
+        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
 
       - name: Run quality checks
         id: quality
         continue-on-error: true
         run: |
-          gz-quality check \
+          quality check \
             --since ${{ github.event.pull_request.base.sha }} \
             --report json \
             --output quality-report.json
@@ -683,7 +683,7 @@ jobs:
             }
 
             body += '\n---\n';
-            body += '💡 *Run `gz-quality run --fix` locally to auto-fix some issues*\n';
+            body += '💡 *Run `quality run --fix` locally to auto-fix some issues*\n';
 
             // 기존 코멘트 찾기
             const comments = await github.rest.issues.listComments({
@@ -746,20 +746,20 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version: 'stable'
 
-      - name: Install gz-quality
-        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+      - name: Install quality
+        run: go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
 
       - name: Run full quality check
         run: |
-          gz-quality check \
+          quality check \
             --report json \
             --output quality-report-$(date +%Y%m%d).json
 
       - name: Generate HTML report
         run: |
-          gz-quality check \
+          quality check \
             --report html \
             --output quality-report-$(date +%Y%m%d).html
 
@@ -851,8 +851,8 @@ tools:
 # 설치 스크립트 제공
 cat > scripts/setup-quality.sh << 'EOF'
 #!/bin/bash
-echo "Installing gz-quality..."
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
+echo "Installing quality..."
+go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
 
 echo "Setting up pre-commit hook (optional)..."
 read -p "Install pre-commit hook? [y/N] " -n 1 -r
@@ -860,10 +860,11 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
   cp hooks/pre-commit .git/hooks/pre-commit
   chmod +x .git/hooks/pre-commit
   echo "✅ Pre-commit hook installed"
+  echo "Git을 실행할 환경에서 export GZ_QUALITY_CMD=quality 를 설정하세요."
 fi
 
 echo "✅ Setup complete!"
-echo "Run: gz-quality run --staged"
+echo "Run: quality run --staged"
 EOF
 ```
 
@@ -873,7 +874,9 @@ EOF
 # .github/workflows/quality.yml (non-blocking)
 - name: Quality checks
   continue-on-error: true  # 실패해도 빌드 성공
-  run: gz-quality check --since main
+  run: |
+    go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest
+    quality check --since main
 ```
 
 #### 8.2 팀 피드백 수집

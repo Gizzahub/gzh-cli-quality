@@ -22,11 +22,14 @@ if [ ! -d ".git" ]; then
     exit 1
 fi
 
-# Check if gz-quality is installed
-if ! command -v gz-quality &> /dev/null; then
-    echo -e "${YELLOW}⚠️  gz-quality not found in PATH${NC}"
+# Check the same executable that the hook will invoke
+GZ_QUALITY_CMD=${GZ_QUALITY_CMD:-"gz-quality"}
+if ! command -v "$GZ_QUALITY_CMD" &> /dev/null; then
+    echo -e "${YELLOW}⚠️  ${GZ_QUALITY_CMD} not found in PATH${NC}"
     echo -e "${YELLOW}Install it with:${NC}"
-    echo -e "  go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest"
+    echo "  go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@latest"
+    echo "  export GZ_QUALITY_CMD=quality"
+    echo "  Keep the Go binary directory on PATH and export this variable in the environment that runs Git."
     read -p "Continue installation anyway? (y/N) " -n 1 -r
     echo
     if [[ ! $REPLY =~ ^[Yy]$ ]]; then
@@ -63,6 +66,7 @@ echo
 echo -e "${BLUE}Hook location:${NC} $HOOK_TARGET"
 echo
 echo -e "${BLUE}Configuration:${NC}"
+echo "  For go install, export GZ_QUALITY_CMD=quality in the environment that runs Git."
 echo -e "  Set GZ_QUALITY_MODE environment variable to customize behavior:"
 echo -e "    export GZ_QUALITY_MODE=check    ${YELLOW}# Lint only (default)${NC}"
 echo -e "    export GZ_QUALITY_MODE=format   ${YELLOW}# Format only${NC}"

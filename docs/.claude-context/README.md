@@ -8,6 +8,6 @@
 
 ## Quick Access
 
-1. CLAUDE.md → package overview
+1. [AGENTS.md](../../AGENTS.md) → package overview
 1. common-tasks.md → how to add tools and use the registry
-1. `cmd/AGENTS_COMMON.md` → project conventions (read before modifying CLI)
+1. [CONTRIBUTING.md](../../CONTRIBUTING.md) → project conventions (read before modifying CLI)
