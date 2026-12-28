@@ -6,6 +6,9 @@
 
 ______________________________________________________________________
 
+This report records the dated run above. See the [coverage target](../../.make/test.mk)
+for a new measurement and the [release check](../../.make/dev.mk) for the current threshold.
+
 ## Summary
 
 | Metric               | Value | Status           |
@@ -266,7 +269,7 @@ go tool cover -func=coverage.out
 
 - `coverage.out` - Coverage profile
 - `coverage.html` - HTML visualization
-- `docs/COVERAGE.md` - This document
+- `docs/developer/COVERAGE.md` - This document
 
 ______________________________________________________________________
 
@@ -325,7 +328,7 @@ Recent benchmark additions:
 | Report generation  | ~5ms     | ✅ Excellent |
 | Language detection | ~1ms     | ✅ Excellent |
 
-See `benchmarks/README.md` for detailed results.
+See the [benchmark guide](BENCHMARKS.md) for measurement details.
 
 ______________________________________________________________________
 
