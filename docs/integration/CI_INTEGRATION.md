@@ -2,6 +2,9 @@
 
 `gzh-cli-quality`를 다양한 CI/CD 플랫폼에 통합하는 방법을 안내합니다.
 
+이 문서의 Go 설치 예제는 `gz-quality` 실행 파일을 제공하는 `v0.1.1`에 고정되어 있습니다.
+다른 태그를 선택할 때는 [설치 가이드](../user/01-installation.md#gz-quality-설치)에서 패키지 경로와 실행 파일 이름을 함께 확인하세요.
+
 ## 목차
 
 - [GitHub Actions](#github-actions)
@@ -185,7 +188,7 @@ stages:
   - quality
 
 variables:
-  GZQ_VERSION: "latest"
+  GZQ_VERSION: "v0.1.1"
 
 quality-check:
   stage: quality
@@ -598,14 +601,14 @@ quality-check:
 ### 4. 도구 버전 고정
 
 CI에서는 프로젝트에서 검증한 릴리스 태그를 고정합니다.
-[gz-quality 설치 가이드](../user/01-installation.md#gz-quality-설치)에서 특정 버전의
-설치 방법을 확인하고, `gz-quality version`으로 실제 설치된 버전을 확인합니다.
+캐시를 복원한 경우에도 [CLI 버전 확인](../user/01-installation.md#cli-버전-확인) 절차에 따라
+실행 파일의 `mod` 행과 지정한 태그를 대조합니다.
 
 ______________________________________________________________________
 
 ## 문제 해결
 
-### gzq를 찾을 수 없음
+### gz-quality를 찾을 수 없음
 
 ```bash
 # PATH에 Go bin 디렉토리 추가
@@ -874,7 +877,7 @@ jobs:
 
 ### 시나리오 5: Caching으로 성능 개선
 
-**요구사항**: 도구 설치 시간 단축 (30초 → 5초)
+**요구사항**: Go 모듈과 빌드 캐시를 활용하면서 설치한 CLI의 버전을 확인합니다.
 
 ```yaml
 # .github/workflows/quality-cached.yml
@@ -894,25 +897,16 @@ jobs:
           go-version: '1.24'
           cache: true
 
-      # Cache Go tools
-      - name: Cache Go tools
-        uses: actions/cache@v3
-        with:
-          path: |
-            ~/go/bin
-          key: ${{ runner.os }}-go-tools-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-go-tools-
-
-      # Install if not cached
-      - name: Install gz-quality
+      - name: Install and verify gz-quality
+        env:
+          GZQ_VERSION: v0.1.1
         run: |
-          if [ ! -f ~/go/bin/gz-quality ]; then
-            go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.1
-          fi
-
-          # Verify installation
-          gz-quality version
+          go install "github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@${GZQ_VERSION}"
+          go version -m "$(command -v gz-quality)" |
+            awk -v tag="$GZQ_VERSION" '
+              $1 == "mod" && $2 == "github.com/Gizzahub/gzh-cli-quality" && $3 == tag { matched = 1 }
+              END { exit !matched }
+            '
 
       - name: Run quality check
         run: gz-quality check

@@ -18,7 +18,7 @@ ______________________________________________________________________
 
 | 항목    | 버전        | 확인 방법       |
 | ------- | ----------- | --------------- |
-| **Go**  | 1.24.0 이상 | `go version`    |
+| **Go**  | 대상 리비전의 [go.mod](../../go.mod)에서 `go`와 선택 사항인 `toolchain` 확인 | `go version`    |
 | **Git** | 2.0 이상    | `git --version` |
 
 ### 선택 요구사항 (언어별)
@@ -36,41 +36,16 @@ ______________________________________________________________________
 
 ## gz-quality 설치
 
-### 방법 1: Go Install (권장)
+### 방법 1: Go Install
 
-가장 간단하고 빠른 설치 방법입니다.
+[Go Install](../../README.md#go-install)에서 설치할 태그를 선택합니다.
+현재 패키지 `cmd/quality`를 설치하면 실행 파일 이름은 `quality`입니다.
+아래 예시의 `gz-quality` 자리에 `quality`를 사용하세요.
+`gz-quality`라는 이름으로 설치하려면 다음 절의 `make install`을 사용합니다.
 
-```bash
-# 최신 안정 버전
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-
-# 특정 버전
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.1
-
-# 설치 확인
-gz-quality version
-```
-
-**PATH 설정**:
-
-Go로 설치한 바이너리는 `$GOPATH/bin`에 저장됩니다. PATH에 추가하세요:
-
-```bash
-# Bash 사용자
-echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.bashrc
-source ~/.bashrc
-
-# Zsh 사용자 (macOS 기본)
-echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.zshrc
-source ~/.zshrc
-
-# Fish 사용자
-set -Ua fish_user_paths (go env GOPATH)/bin
-
-# 확인
-which gz-quality
-gz-quality version
-```
+`go install`은 `go env GOBIN`에 표시된 디렉터리에 실행 파일을 설치합니다.
+값이 비어 있으면 `go env GOPATH`의 첫 번째 경로 아래 `bin`을 확인하세요.
+해당 디렉터리를 PATH에 추가한 뒤 [CLI 버전 확인](#cli-버전-확인)을 따릅니다.
 
 ---
 
@@ -86,27 +61,15 @@ cd gzh-cli-quality
 # 2. 빌드
 make build
 
-# 3. 바이너리 확인
-./build/gz-quality version
+# 3. 실행 확인
+./build/gz-quality --help
 
 # 4. (선택) 시스템에 설치
 make install  # $GOPATH/bin에 설치
 ```
 
-**빌드 옵션**:
-
-```bash
-# 릴리스 빌드 (최적화)
-make build
-
-# 개발 빌드 (디버그 정보 포함)
-go build -o build/gz-quality ./cmd/gz-quality
-
-# 특정 OS/아키텍처용 빌드
-GOOS=linux GOARCH=amd64 go build -o build/gz-quality-linux-amd64 ./cmd/gz-quality
-GOOS=darwin GOARCH=arm64 go build -o build/gz-quality-darwin-arm64 ./cmd/gz-quality
-GOOS=windows GOARCH=amd64 go build -o build/gz-quality-windows-amd64.exe ./cmd/gz-quality
-```
+대상 OS와 아키텍처별 바이너리는 `make build-all`로 생성합니다.
+지원 대상과 출력 경로는 [빌드 규칙](../../.make/build.mk)을 참고하세요.
 
 ---
 
@@ -125,8 +88,8 @@ chmod +x gz-quality-linux-amd64
 # 설치
 sudo mv gz-quality-linux-amd64 /usr/local/bin/gz-quality
 
-# 확인
-gz-quality version
+# 실행 확인
+gz-quality --help
 ```
 
 **macOS (Intel)**:
@@ -140,8 +103,8 @@ chmod +x gz-quality-darwin-amd64
 # 설치
 sudo mv gz-quality-darwin-amd64 /usr/local/bin/gz-quality
 
-# 확인
-gz-quality version
+# 실행 확인
+gz-quality --help
 ```
 
 **macOS (Apple Silicon)**:
@@ -155,8 +118,8 @@ chmod +x gz-quality-darwin-arm64
 # 설치
 sudo mv gz-quality-darwin-arm64 /usr/local/bin/gz-quality
 
-# 확인
-gz-quality version
+# 실행 확인
+gz-quality --help
 ```
 
 **Windows (PowerShell)**:
@@ -167,8 +130,8 @@ Invoke-WebRequest -Uri "https://github.com/Gizzahub/gzh-cli-quality/releases/lat
 # PATH에 추가 (관리자 권한 필요)
 Move-Item gz-quality.exe C:\Windows\System32\
 
-# 확인
-gz-quality version
+# 실행 확인
+gz-quality --help
 ```
 
 ---
@@ -443,40 +406,25 @@ cargo clippy --version
 
 ## 설치 확인
 
-### 전체 확인
+### CLI 버전 확인
+
+Bash 또는 Zsh에서 설치한 실행 파일 이름에 맞는 명령 하나를 실행합니다.
 
 ```bash
-# gz-quality 버전 및 도구 상태
-gz-quality version
+# Go Install로 설치한 quality
+go version -m "$(command -v quality)"
 
-# 프로젝트 분석
-cd your-project
-gz-quality analyze
-
-# 사용 가능한 도구 목록
-gz-quality list
-
-# 설치된 도구만 표시
-gz-quality list --installed
+# gz-quality라는 이름으로 설치한 경우
+go version -m "$(command -v gz-quality)"
 ```
 
-### 출력 예시
+`mod` 행에서 모듈 경로가 `github.com/Gizzahub/gzh-cli-quality`인지 확인합니다.
+`go install`로 릴리스 태그를 지정했다면 그 옆의 모듈 버전이 지정한 태그와 일치해야 합니다.
+빌드 정보가 없거나 버전이 `(devel)`이면 이 출력만으로는 릴리스 태그를 확인할 수 없습니다.
 
-```bash
-gzh-cli-quality v0.1.1
+### 품질 도구 버전 확인
 
-설치된 도구:
-  gofumpt       v0.6.0      /Users/user/go/bin/gofumpt
-  goimports     v0.16.1     /Users/user/go/bin/goimports
-  golangci-lint v1.55.2     /Users/user/go/bin/golangci-lint
-  black         24.1.0      /Users/user/.local/bin/black
-  ruff          0.1.14      /Users/user/.local/bin/ruff
-  prettier      3.1.0       /usr/local/bin/prettier
-  eslint        8.56.0      /usr/local/bin/eslint
-  tsc           5.3.3       /usr/local/bin/tsc
-
-✅ 8개 도구 설치됨
-```
+`gz-quality version`은 설치된 린터와 포매터 등 관리 대상 도구의 버전을 표시합니다.
 
 ---
 
@@ -484,19 +432,18 @@ gzh-cli-quality v0.1.1
 
 ### "gz-quality: command not found"
 
-**원인**: PATH 설정 누락
+Go Install로 설치했다면 [실행 파일 이름](#gz-quality-설치)이 `quality`인지 먼저 확인합니다.
+실행 파일 디렉터리가 PATH에 없다면 다음과 같이 추가합니다.
 
 **해결**:
 ```bash
-# GOPATH 확인
-go env GOPATH
-
-# PATH에 추가
-export PATH="$PATH:$(go env GOPATH)/bin"
-
-# 영구 적용 (.bashrc, .zshrc 등에 추가)
-echo 'export PATH="$PATH:$(go env GOPATH)/bin"' >> ~/.bashrc
-source ~/.bashrc
+# Bash 또는 Zsh에서 Go Install 경로를 현재 세션에 추가
+bin_dir=$(go env GOBIN)
+if [ -z "$bin_dir" ]; then
+  go_path=$(go env GOPATH)
+  bin_dir="${go_path%%:*}/bin"
+fi
+export PATH="$bin_dir:$PATH"
 ```
 
 ---
@@ -611,16 +558,8 @@ sudo usermod -aG docker $USER
 
 ### gz-quality 업그레이드
 
-```bash
-# Go install로 설치한 경우
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@latest
-
-# 소스에서 빌드한 경우
-cd gzh-cli-quality
-git pull
-make build
-make install
-```
+[설치 방법](#gz-quality-설치)에 따라 원하는 릴리스 태그로 다시 설치하고
+[CLI 버전](#cli-버전-확인)을 확인합니다. 소스 빌드는 대상 리비전에서 `make install`을 실행합니다.
 
 ### 품질 도구 업그레이드
 
