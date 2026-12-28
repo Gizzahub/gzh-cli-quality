@@ -597,13 +597,9 @@ quality-check:
 
 ### 4. 도구 버전 고정
 
-```bash
-# 특정 버전 설치
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v1.0.0
-
-# 최신 버전
-go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.1
-```
+CI에서는 프로젝트에서 검증한 릴리스 태그를 고정합니다.
+[gz-quality 설치 가이드](../user/01-installation.md#gz-quality-설치)에서 특정 버전의
+설치 방법을 확인하고, `gz-quality version`으로 실제 설치된 버전을 확인합니다.
 
 ______________________________________________________________________
 
