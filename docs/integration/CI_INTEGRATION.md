@@ -4,6 +4,10 @@
 
 이 문서의 Go 설치 예제는 `gz-quality` 실행 파일을 제공하는 `v0.1.1`에 고정되어 있습니다.
 다른 태그를 선택할 때는 [설치 가이드](../user/01-installation.md#gz-quality-%EC%84%A4%EC%B9%98)에서 패키지 경로와 실행 파일 이름을 함께 확인하세요.
+아래 예제의 `v0.1.1`에서는 리포트 경로에 `--output`을 사용합니다.
+CLI 출력 표준 v2를 적용한 소스를 `make build`로 빌드했다면
+`./build/gz-quality check --report json --output-file quality-report.json`을 사용합니다.
+v2에서 `--output`은 문서 출력 형식을 선택하는 옵션입니다.
 
 ## 목차
 
@@ -88,7 +92,7 @@ jobs:
         run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.1
 
       - name: Run quality check
-        run: gz-quality check --report json --output-file quality-report.json
+        run: gz-quality check --report json --output quality-report.json
 
       - name: Upload quality report
         if: always()
@@ -135,7 +139,7 @@ steps:
   id: quality
   continue-on-error: true
   run: |
-    gz-quality check --report markdown --output-file quality-report.md
+    gz-quality check --report markdown --output quality-report.md
     cat quality-report.md >> $GITHUB_STEP_SUMMARY
 
 - name: Comment PR
@@ -197,7 +201,7 @@ quality-check:
     - go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@${GZQ_VERSION}
     - export PATH=$PATH:$(go env GOPATH)/bin
   script:
-    - gz-quality check --report json --output-file quality-report.json
+    - gz-quality check --report json --output quality-report.json
   artifacts:
     reports:
       codequality: quality-report.json
@@ -251,7 +255,7 @@ jobs:
       - run:
           name: Run quality check
           command: |
-            gz-quality check --report json --output-file /tmp/quality-report.json
+            gz-quality check --report json --output /tmp/quality-report.json
       - store_artifacts:
           path: /tmp/quality-report.json
           destination: quality-report
@@ -298,7 +302,7 @@ pipeline {
 
         stage('Quality Check') {
             steps {
-                sh 'gz-quality check --report json --output-file quality-report.json'
+                sh 'gz-quality check --report json --output quality-report.json'
             }
         }
 
@@ -469,7 +473,7 @@ services:
     command: >
       sh -c "
         go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.1 &&
-        /go/bin/gz-quality check --report json --output-file quality-report.json
+        /go/bin/gz-quality check --report json --output quality-report.json
       "
 
 volumes:
@@ -576,7 +580,7 @@ gz-quality check --staged
 
 ```bash
 # CI에서 JSON 리포트 생성
-gz-quality check --report json --output-file quality-report.json
+gz-quality check --report json --output quality-report.json
 
 # 아티팩트로 저장
 # GitHub Actions: uses: actions/upload-artifact
@@ -693,7 +697,7 @@ jobs:
           gz-quality check \
             --since origin/${{ github.base_ref }} \
             --report markdown \
-            --output-file quality-report.md
+            --output quality-report.md
 
       - name: Comment PR with results
         if: always()
@@ -856,7 +860,7 @@ jobs:
         if: github.ref != 'refs/heads/main'
         continue-on-error: true
         run: |
-          gz-quality check --report markdown --output-file quality-report.md
+          gz-quality check --report markdown --output quality-report.md
           echo "⚠️ Quality check completed with warnings" >> $GITHUB_STEP_SUMMARY
           cat quality-report.md >> $GITHUB_STEP_SUMMARY
 
@@ -864,7 +868,7 @@ jobs:
       - name: Run quality check (strict mode)
         if: github.ref == 'refs/heads/main'
         run: |
-          gz-quality check --report markdown --output-file quality-report.md
+          gz-quality check --report markdown --output quality-report.md
 
       - name: Fail on issues
         if: github.ref == 'refs/heads/main'

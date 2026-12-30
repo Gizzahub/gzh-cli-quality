@@ -2,6 +2,12 @@
 
 Patterns and best practices for managing code quality across multiple repositories with gz-quality.
 
+The examples pin `cmd/gz-quality@v0.1.1`, which writes reports with `--output`.
+Keep that package path, version and flag together when using the shared workflow.
+For a CLI output v2 source build from `make build`, use
+`./build/gz-quality check --report json --output-file quality-report.json`.
+The v2 document format selector `--output` does not accept a file path.
+
 ## Table of Contents
 
 - [Overview](#overview)
@@ -404,7 +410,7 @@ jobs:
           gz-quality check \
             --since origin/${{ github.base_ref || 'main' }} \
             --report ${{ inputs.report-format }} \
-            --output-file quality-report.${{ inputs.report-format }}
+            --output quality-report.${{ inputs.report-format }}
 
       - name: Upload report
         if: always()
@@ -473,7 +479,7 @@ runs:
       run: |
         gz-quality ${{ inputs.mode }} \
           --report ${{ inputs.report-format }} \
-          --output-file quality-report.${{ inputs.report-format }}
+          --output quality-report.${{ inputs.report-format }}
 ```
 
 **Usage**:
@@ -508,7 +514,7 @@ go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@$VERSION
 echo "Running quality $MODE..."
 gz-quality $MODE \
   --report $REPORT \
-  --output-file quality-report.$REPORT
+  --output quality-report.$REPORT
 
 echo "Quality check completed!"
 ```
@@ -624,13 +630,13 @@ Each repo generates its own report:
 
 ```bash
 # backend-api
-gz-quality check --report json --output-file reports/backend-api-quality.json
+gz-quality check --report json --output reports/backend-api-quality.json
 
 # backend-worker
-gz-quality check --report json --output-file reports/backend-worker-quality.json
+gz-quality check --report json --output reports/backend-worker-quality.json
 
 # frontend-web
-gz-quality check --report json --output-file reports/frontend-web-quality.json
+gz-quality check --report json --output reports/frontend-web-quality.json
 ```
 
 ______________________________________________________________________
