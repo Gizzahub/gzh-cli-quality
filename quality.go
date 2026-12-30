@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/gizzahub/gzh-cli-core/cli"
 	"github.com/spf13/cobra"
 
 	"github.com/Gizzahub/gzh-cli-quality/cache"
@@ -115,6 +116,14 @@ func parseDuration(s string, defaultVal time.Duration) time.Duration {
 
 // NewQualityCmd creates the quality command.
 func NewQualityCmd() *cobra.Command {
+	cmd := NewEmbeddedCmd()
+	var diagnostics cli.GlobalFlags
+	cli.AddGlobalV2Flags(cmd, &diagnostics)
+	return cmd
+}
+
+// NewEmbeddedCmd inherits the host command’s diagnostics.
+func NewEmbeddedCmd() *cobra.Command {
 	// Building the command tree needs tool descriptions, but must not load
 	// configuration or create a cache before Cobra selects an operation.
 	registry := tools.NewRegistry()
@@ -178,6 +187,7 @@ func NewQualityCmd() *cobra.Command {
 	// Language-specific subcommands removed - use direct tool commands instead
 	initializeCommandsOnRun(cmd, toolCmd, manager, initialize)
 
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -200,13 +210,13 @@ func initializeCommandsOnRun(root, toolGroup *cobra.Command, manager *QualityMan
 
 // addCommonExecutionFlags adds common execution flags to a command.
 func addCommonExecutionFlags(cmd *cobra.Command) {
-	cmd.Flags().StringSliceP("files", "f", nil, "특정 파일들만 처리")
+	cmd.Flags().StringSlice("files", nil, "특정 파일들만 처리")
 	cmd.Flags().IntP("workers", "w", runtime.NumCPU(), "병렬 실행 워커 수")
 	cmd.Flags().StringSlice("extra-args", nil, "도구에 전달할 추가 인수")
 	cmd.Flags().Bool("dry-run", false, "실제 실행하지 않고 계획만 표시")
-	cmd.Flags().BoolP("verbose", "v", false, "상세 출력")
+	cmd.Flags().Bool("details", false, "상세 출력")
 	cmd.Flags().String("report", "", "리포트 생성 (json, html, markdown)")
-	cmd.Flags().String("output", "", "리포트 출력 파일 경로")
+	cmd.Flags().String("output-file", "", "리포트 출력 파일 경로")
 }
 
 // addGitFilterFlags adds Git-based filtering flags to a command.
@@ -244,6 +254,7 @@ func (m *QualityManager) newRunCmd() *cobra.Command {
 	cmd.Flags().Bool("format-only", false, "포매팅만 실행")
 	cmd.Flags().Bool("lint-only", false, "린팅만 실행")
 
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -279,9 +290,9 @@ func parseExecutionOptions(cmd *cobra.Command) (*executionOptions, error) {
 	opts.workers, _ = cmd.Flags().GetInt("workers")
 	opts.extraArgs, _ = cmd.Flags().GetStringSlice("extra-args")
 	opts.dryRun, _ = cmd.Flags().GetBool("dry-run")
-	opts.verbose, _ = cmd.Flags().GetBool("verbose")
+	opts.verbose, _ = cmd.Flags().GetBool("details")
 	opts.reportFormat, _ = cmd.Flags().GetString("report")
-	opts.outputPath, _ = cmd.Flags().GetString("output")
+	opts.outputPath, _ = cmd.Flags().GetString("output-file")
 
 	// Git-based flags
 	opts.since, _ = cmd.Flags().GetString("since")
@@ -471,7 +482,7 @@ func (m *QualityManager) displayResults(results []*tools.Result, duration time.D
 
 // newAnalyzeCmd creates the analyze subcommand.
 func (m *QualityManager) newAnalyzeCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "analyze",
 		Short: "프로젝트 분석 및 권장 도구 표시",
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -524,6 +535,8 @@ func (m *QualityManager) newAnalyzeCmd() *cobra.Command {
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 // forEachTool executes an action on specified tools or all tools if none specified.
@@ -565,7 +578,7 @@ func groupToolsByLanguage(toolList []tools.QualityTool) map[string][]tools.Quali
 
 // newInstallCmd creates the install subcommand.
 func (m *QualityManager) newInstallCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "install [tool-name...]",
 		Short: "품질 도구 설치",
 		Long:  "지정된 도구를 설치합니다. 도구명을 지정하지 않으면 모든 도구를 설치합니다.",
@@ -577,11 +590,13 @@ func (m *QualityManager) newInstallCmd() *cobra.Command {
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 // newUpgradeCmd creates the upgrade subcommand.
 func (m *QualityManager) newUpgradeCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "upgrade [tool-name...]",
 		Short: "품질 도구 업그레이드",
 		Long:  "지정된 도구를 최신 버전으로 업그레이드합니다. 도구명을 지정하지 않으면 모든 도구를 업그레이드합니다.",
@@ -593,11 +608,13 @@ func (m *QualityManager) newUpgradeCmd() *cobra.Command {
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 // newVersionCmd creates the version subcommand.
 func (m *QualityManager) newVersionCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "version [tool-name...]",
 		Short: "품질 도구 버전 확인",
 		Long:  "설치된 품질 도구들의 버전을 표시합니다. 도구명을 지정하지 않으면 모든 도구의 버전을 표시합니다.",
@@ -623,14 +640,30 @@ func (m *QualityManager) newVersionCmd() *cobra.Command {
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 // newListCmd creates the list subcommand.
 func (m *QualityManager) newListCmd() *cobra.Command {
-	return &cobra.Command{
+	var selection cli.OutputV2Flags
+	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "사용 가능한 품질 도구 목록 표시",
 		RunE: func(cmd *cobra.Command, args []string) error {
+			options, err := selection.Resolve()
+			if err != nil {
+				return err
+			}
+			if options.Format != "text" {
+				groups := make(map[string][]map[string]any)
+				for lang, toolList := range groupToolsByLanguage(m.registry.GetTools()) {
+					for _, tool := range toolList {
+						groups[lang] = append(groups[lang], map[string]any{"name": tool.Name(), "kind": tool.Type().String(), "available": tool.IsAvailable()})
+					}
+				}
+				return cli.NewOutput().SetWriter(cmd.OutOrStdout()).SetOptions(options).Print(groups)
+			}
 			fmt.Println("📋 사용 가능한 품질 도구:")
 			for lang, toolList := range groupToolsByLanguage(m.registry.GetTools()) {
 				fmt.Printf("\n%s:\n", lang)
@@ -645,6 +678,8 @@ func (m *QualityManager) newListCmd() *cobra.Command {
 			return nil
 		},
 	}
+	cli.AddOutputV2Flags(cmd, &selection)
+	return cmd
 }
 
 // installTool installs a specific tool.
@@ -741,6 +776,7 @@ func (m *QualityManager) newCheckCmd() *cobra.Command {
 	addGitFilterFlags(cmd)
 	addCacheFlags(cmd)
 
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -763,7 +799,7 @@ func (m *QualityManager) runCheck(cmd *cobra.Command, _ []string) error {
 
 // newInitCmd creates the init subcommand.
 func (m *QualityManager) newInitCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "init",
 		Short: "프로젝트 설정 파일 자동 생성",
 		Long: `프로젝트를 분석하여 적절한 .gzquality.yml 설정 파일을 자동으로 생성합니다.
@@ -772,6 +808,8 @@ func (m *QualityManager) newInitCmd() *cobra.Command {
 			return m.runInit(cmd, args)
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 // runInit executes the init command.
@@ -1046,6 +1084,7 @@ func (m *QualityManager) newToolCmd() *cobra.Command {
 	// Add individual tool subcommands for better discoverability
 	m.addDirectToolCommands(cmd)
 
+	cli.DeclareTextOutput(cmd)
 	return cmd
 }
 
@@ -1068,6 +1107,7 @@ func (m *QualityManager) addDirectToolCommands(parentCmd *cobra.Command) {
 
 			// Add common flags for direct tool commands
 			m.addDirectToolFlags(toolCmd)
+			cli.DeclareTextOutput(toolCmd)
 			parentCmd.AddCommand(toolCmd)
 		}(tool)
 	}
@@ -1075,12 +1115,12 @@ func (m *QualityManager) addDirectToolCommands(parentCmd *cobra.Command) {
 
 // addDirectToolFlags adds flags for direct tool commands.
 func (m *QualityManager) addDirectToolFlags(cmd *cobra.Command) {
-	cmd.Flags().StringSliceP("files", "f", nil, "특정 파일들만 처리")
+	cmd.Flags().StringSlice("files", nil, "특정 파일들만 처리")
 	cmd.Flags().BoolP("fix", "x", false, "자동 수정 적용 (지원하는 도구만)")
 	cmd.Flags().IntP("workers", "w", 1, "병렬 실행 워커 수 (기본값: 1, 단일 도구)")
 	cmd.Flags().StringSlice("extra-args", nil, "도구에 전달할 추가 인수")
 	cmd.Flags().Bool("dry-run", false, "실제 실행하지 않고 계획만 표시")
-	cmd.Flags().BoolP("verbose", "v", false, "상세 출력")
+	cmd.Flags().Bool("details", false, "상세 출력")
 
 	addGitFilterFlags(cmd)
 }
@@ -1095,7 +1135,7 @@ func (m *QualityManager) runDirectTool(cmd *cobra.Command, _ []string, tool tool
 	workers, _ := cmd.Flags().GetInt("workers")
 	extraArgs, _ := cmd.Flags().GetStringSlice("extra-args")
 	dryRun, _ := cmd.Flags().GetBool("dry-run")
-	verbose, _ := cmd.Flags().GetBool("verbose")
+	verbose, _ := cmd.Flags().GetBool("details")
 
 	// Git-based flags
 	since, _ := cmd.Flags().GetString("since")
@@ -1192,7 +1232,7 @@ func (m *QualityManager) updateCacheState(enabled bool) {
 
 // newCacheClearCmd creates the cache-clear subcommand.
 func (m *QualityManager) newCacheClearCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "cache-clear",
 		Short: "캐시 삭제",
 		Long:  "모든 캐시 항목을 삭제합니다.",
@@ -1210,11 +1250,13 @@ func (m *QualityManager) newCacheClearCmd() *cobra.Command {
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 // newCacheStatsCmd creates the cache-stats subcommand.
 func (m *QualityManager) newCacheStatsCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "cache-stats",
 		Short: "캐시 통계 표시",
 		Long:  "캐시 사용 현황 및 통계를 표시합니다.",
@@ -1245,6 +1287,8 @@ func (m *QualityManager) newCacheStatsCmd() *cobra.Command {
 			return nil
 		},
 	}
+	cli.DeclareTextOutput(cmd)
+	return cmd
 }
 
 // formatBytes formats byte size to human readable format.

@@ -128,10 +128,10 @@ gz-quality tool golangci-lint --since main
 
 # 리포트
 --report <format>     # 리포트 형식 (json, html, markdown)
---output <path>       # 리포트 출력 경로
+--output-file <path>       # 리포트 출력 경로
 
 # 출력
---verbose, -v         # 상세 출력
+--details         # 상세 출력
 ```
 
 ## 설정
@@ -203,7 +203,7 @@ gz-quality check --staged
 gz-quality check --since main
 
 # JSON 리포트 생성
-gz-quality check --since main --report json --output quality-report.json
+gz-quality check --since main --report json --output-file quality-report.json
 ```
 
 ### 특정 언어만 검사

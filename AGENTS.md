@@ -186,3 +186,17 @@ A: See `.claudeignore`
 ______________________________________________________________________
 
 **Last Updated**: 2026-10-27
+
+## CLI output v2
+
+Use list --llm for tool availability. Run, check and tool output is text.
+Use --files without -f, --details instead of --verbose for result detail, and
+--report json --output-file PATH for a saved report (formerly --output).
+
+Declare each Cobra command at construction with gzh-cli-core/cli.
+Use AddOutputV2Flags for documents and DeclareTextOutput for text or help.
+Keep child arguments, saved artifacts and terminal output separate.
+Explicit flags override GZH_OUTPUT and agent detection. JSON defaults to full,
+pretty output. --llm selects compact summary JSON. Without a projection the
+summary keeps all fields. Use --json --compact for one-line full results.
+The CI test TestCLIOutputPolicy checks the registered tree including hidden commands.

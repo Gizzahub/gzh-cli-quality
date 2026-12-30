@@ -68,7 +68,7 @@ gz-quality install ruff
 gz-quality run
 
 # 상세 출력 보기
-gz-quality run --verbose
+gz-quality run --details
 ```
 
 **출력 예시**:
@@ -151,7 +151,7 @@ git commit -m "feat: add new feature"
 gz-quality check --since main
 
 # 리포트 생성 (CI/CD 용)
-gz-quality check --since main --report json --output quality-report.json
+gz-quality check --since main --report json --output-file quality-report.json
 ```
 
 ### 패턴 3: 특정 도구만 실행
@@ -312,7 +312,7 @@ $ git commit -m "message"
    ↓
 1. 리포트 생성 (CI/CD용)
    $ gz-quality check --since main \
-   --report json --output quality-report.json
+   --report json --output-file quality-report.json
    ↓
 1. 결과 확인
    ├─→ [✅ 모두 통과] → PR 생성

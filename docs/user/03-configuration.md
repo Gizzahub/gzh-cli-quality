@@ -48,7 +48,7 @@ gz-quality init
 gz-quality init --force
 
 # 커스텀 경로에 생성
-gz-quality init --output custom-config.yml
+gz-quality init
 ```
 
 **생성되는 내용**:
@@ -750,7 +750,7 @@ python3 -c "import yaml; yaml.safe_load(open('.gzquality.yml'))"
 
 ```bash
 # 실행 계획 확인 (실제 실행 안 함)
-gz-quality run --dry-run --verbose
+gz-quality run --dry-run --details
 
 # 특정 파일로 테스트
 gz-quality run --files="main.go" --dry-run
@@ -760,10 +760,10 @@ gz-quality run --files="main.go" --dry-run
 
 ```bash
 # 상세 로그
-gz-quality run --verbose
+gz-quality run --details
 
 # 특정 도구만 테스트
-gz-quality tool gofumpt --dry-run --verbose
+gz-quality tool gofumpt --dry-run --details
 ```
 
 ---

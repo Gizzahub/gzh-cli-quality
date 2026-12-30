@@ -92,7 +92,7 @@ git commit -m "feat: add new feature"
 gz-quality check --since main
 
 # 리포트 생성
-gz-quality check --since main --report json --output report.json
+gz-quality check --since main --report json --output-file report.json
 ```
 
 ---

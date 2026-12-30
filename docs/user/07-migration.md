@@ -423,7 +423,7 @@ quality-staged: ## Check staged files only (for pre-commit)
 
 ```makefile
 ci-quality: ## Quality checks for CI/CD
-	gz-quality check --since $(BASE_BRANCH) --report json --output quality-report.json
+	gz-quality check --since $(BASE_BRANCH) --report json --output-file quality-report.json
 ```
 
 **전체 예시:**
@@ -452,7 +452,7 @@ ci-quality: ## Quality checks for CI/CD
 	gz-quality check \
 		--since $(BASE_BRANCH) \
 		--report json \
-		--output $(QUALITY_REPORT)
+		--output-file $(QUALITY_REPORT)
 
 # Legacy targets (for rollback)
 .PHONY: legacy-quality
@@ -547,7 +547,7 @@ jobs:
         run: go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@v0.2.2
 
       - name: Check quality and generate report
-        run: quality check --report json --output quality-report.json
+        run: quality check --report json --output-file quality-report.json
 
       - name: Upload report
         if: always()
@@ -579,7 +579,7 @@ quality:
   before_script:
     - go install github.com/Gizzahub/gzh-cli-quality/cmd/quality@v0.2.2
   script:
-    - quality check --report json --output quality-report.json
+    - quality check --report json --output-file quality-report.json
   artifacts:
     paths:
       - quality-report.json

@@ -68,7 +68,7 @@ func TestReleaseExecutionFailureAndReport(t *testing.T) {
 	manager.registry.Register(tool)
 	output := captureReleaseOutput(t, func() {
 		cmd := manager.newRunCmd()
-		cmd.SetArgs([]string{"--no-cache", "--report=json", "--output=report.json"})
+		cmd.SetArgs([]string{"--no-cache", "--report=json", "--output-file=report.json"})
 		require.ErrorContains(t, cmd.Execute(), "golangci-lint failed")
 	})
 	require.Contains(t, output, "0/1")
@@ -117,7 +117,7 @@ func TestRequestedReportFailureRemainsVisible(t *testing.T) {
 			var commandError error
 			output := captureReleaseOutput(t, func() {
 				cmd := manager.newRunCmd()
-				cmd.SetArgs([]string{"--no-cache", "--report=" + tc.format, "--output=" + tc.output})
+				cmd.SetArgs([]string{"--no-cache", "--report=" + tc.format, "--output-file=" + tc.output})
 				commandError = cmd.Execute()
 			})
 			require.Equal(t, 1, tool.calls)

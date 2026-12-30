@@ -62,7 +62,7 @@ func TestQualityManagerRunCmd(t *testing.T) {
 	assert.NotNil(t, cmd.RunE)
 
 	// Check flags exist
-	flags := []string{"files", "fix", "format-only", "lint-only", "workers", "extra-args", "dry-run", "verbose", "report", "output", "since", "staged", "changed"}
+	flags := []string{"files", "fix", "format-only", "lint-only", "workers", "extra-args", "dry-run", "details", "report", "output-file", "since", "staged", "changed"}
 	for _, flagName := range flags {
 		flag := cmd.Flags().Lookup(flagName)
 		assert.NotNil(t, flag, "Flag %s should exist", flagName)
@@ -79,7 +79,7 @@ func TestQualityManagerCheckCmd(t *testing.T) {
 	assert.NotNil(t, cmd.RunE)
 
 	// Check flags exist
-	flags := []string{"files", "workers", "extra-args", "dry-run", "verbose", "report", "output", "since", "staged", "changed"}
+	flags := []string{"files", "workers", "extra-args", "dry-run", "details", "report", "output-file", "since", "staged", "changed"}
 	for _, flagName := range flags {
 		flag := cmd.Flags().Lookup(flagName)
 		assert.NotNil(t, flag, "Flag %s should exist", flagName)
@@ -793,7 +793,7 @@ func TestRunDirectTool_Success(t *testing.T) {
 	cmd.Flags().Int("workers", 1, "")
 	cmd.Flags().StringSlice("extra-args", []string{}, "")
 	cmd.Flags().Bool("dry-run", false, "")
-	cmd.Flags().Bool("verbose", false, "")
+	cmd.Flags().Bool("details", false, "")
 	cmd.Flags().String("since", "", "")
 	cmd.Flags().Bool("staged", false, "")
 	cmd.Flags().Bool("changed", false, "")
@@ -834,7 +834,7 @@ func TestRunDirectTool_WithVerbose(t *testing.T) {
 	cmd.Flags().Int("workers", 2, "")
 	cmd.Flags().StringSlice("extra-args", []string{}, "")
 	cmd.Flags().Bool("dry-run", true, "") // Dry-run mode
-	cmd.Flags().Bool("verbose", true, "")
+	cmd.Flags().Bool("details", true, "")
 	cmd.Flags().String("since", "", "")
 	cmd.Flags().Bool("staged", false, "")
 	cmd.Flags().Bool("changed", false, "")

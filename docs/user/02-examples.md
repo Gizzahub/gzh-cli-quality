@@ -21,7 +21,7 @@ ______________________________________________________________________
 gz-quality run
 
 # 상세 출력
-gz-quality run --verbose
+gz-quality run --details
 
 # 실행 계획만 확인 (실제 실행 안 함)
 gz-quality run --dry-run
@@ -73,7 +73,7 @@ git commit -m "feat: implement new feature"
 gz-quality check --since main
 
 # 리포트 생성
-gz-quality check --since main --report json --output pr-quality-report.json
+gz-quality check --since main --report json --output-file pr-quality-report.json
 ```
 
 ### 작업 중인 파일만 검사
@@ -309,13 +309,13 @@ parallel_execution: true
 
 ```bash
 # JSON 리포트
-gz-quality check --report json --output quality-report.json
+gz-quality check --report json --output-file quality-report.json
 
 # HTML 리포트
-gz-quality check --report html --output quality-report.html
+gz-quality check --report html --output-file quality-report.html
 
 # Markdown 리포트
-gz-quality check --report markdown --output quality-report.md
+gz-quality check --report markdown --output-file quality-report.md
 ```
 
 ### 특정 도구 비활성화
@@ -411,7 +411,7 @@ rm .gzquality.yml
 gz-quality init
 
 # 3. 실행 계획 확인
-gz-quality run --dry-run --verbose
+gz-quality run --dry-run --details
 ```
 
 ### 도구 버전 확인

@@ -154,7 +154,7 @@ go install mvdan.cc/gofumpt@latest
 cat .gzquality.yml | grep -A 10 "exclude:"
 
 # 2. 실행 계획 확인
-gz-quality run --dry-run --verbose
+gz-quality run --dry-run --details
 
 # 3. 설정 파일 수정
 # .gzquality.yml
@@ -210,7 +210,7 @@ gz-quality run --format-only --fix
 time gz-quality run
 
 # 병목 지점 찾기
-gz-quality run --verbose 2>&1 | grep "duration"
+gz-quality run --details 2>&1 | grep "duration"
 ```
 
 ---
@@ -482,7 +482,7 @@ tools:
     enabled: true
 
 # 4. 실행 계획 확인
-gz-quality run --dry-run --verbose
+gz-quality run --dry-run --details
 ```
 
 ---
@@ -511,7 +511,7 @@ tools:
 golangci-lint run --config .golangci.yml --fast
 
 # 4. Verbose 모드로 확인
-gz-quality run --verbose
+gz-quality run --details
 ```
 
 ---
@@ -639,7 +639,7 @@ git --version
 
 ### 2단계: Verbose 모드 실행
 ```bash
-gz-quality run --verbose --dry-run
+gz-quality run --details --dry-run
 ```
 
 ### 3단계: 설정 초기화
@@ -674,7 +674,7 @@ golangci-lint cache clean
 gz-quality version > debug.txt
 go version >> debug.txt
 git --version >> debug.txt
-gz-quality run --verbose --dry-run >> debug.txt 2>&1
+gz-quality run --details --dry-run >> debug.txt 2>&1
 ```
 
 https://github.com/Gizzahub/gzh-cli-quality/issues/new 에 `debug.txt` 내용 첨부

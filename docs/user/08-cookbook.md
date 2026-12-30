@@ -255,7 +255,7 @@ jobs:
 
       - name: Generate report
         if: always()
-        run: quality check --report json --output quality-report.json
+        run: quality check --report json --output-file quality-report.json
 
       - name: Upload report
         if: always()
@@ -514,7 +514,7 @@ if [ -f "quality-report-last-week.json" ]; then
 fi
 
 # 현재 리포트 저장
-gz-quality check --report json --output quality-report-last-week.json
+gz-quality check --report json --output-file quality-report-last-week.json
 ```
 
 ______________________________________________________________________
@@ -634,7 +634,7 @@ jobs:
           quality check \
             --since ${{ github.event.pull_request.base.sha }} \
             --report json \
-            --output quality-report.json
+            --output-file quality-report.json
 
           # Exit code 저장
           echo "exit_code=$?" >> $GITHUB_OUTPUT
@@ -755,13 +755,13 @@ jobs:
         run: |
           quality check \
             --report json \
-            --output quality-report-$(date +%Y%m%d).json
+            --output-file quality-report-$(date +%Y%m%d).json
 
       - name: Generate HTML report
         run: |
           quality check \
             --report html \
-            --output quality-report-$(date +%Y%m%d).html
+            --output-file quality-report-$(date +%Y%m%d).html
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -981,7 +981,7 @@ mkdir -p $OUTPUT_DIR
 echo "📊 Collecting quality metrics..."
 
 # 1. 품질 이슈 수
-gz-quality check --report json --output $OUTPUT_DIR/quality-$DATE.json
+gz-quality check --report json --output-file $OUTPUT_DIR/quality-$DATE.json
 TOTAL_ISSUES=$(jq '[.results[].issues | length] | add // 0' $OUTPUT_DIR/quality-$DATE.json)
 
 # 2. 코드 줄 수
