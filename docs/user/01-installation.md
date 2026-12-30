@@ -16,10 +16,10 @@ ______________________________________________________________________
 
 ### 필수 요구사항
 
-| 항목    | 버전        | 확인 방법       |
-| ------- | ----------- | --------------- |
+| 항목    | 버전                                                                         | 확인 방법       |
+| ------- | ---------------------------------------------------------------------------- | --------------- |
 | **Go**  | 대상 리비전의 [go.mod](../../go.mod)에서 `go`와 선택 사항인 `toolchain` 확인 | `go version`    |
-| **Git** | 2.0 이상    | `git --version` |
+| **Git** | 2.0 이상                                                                     | `git --version` |
 
 ### 선택 요구사항 (언어별)
 
@@ -45,9 +45,9 @@ ______________________________________________________________________
 
 `go install`은 `go env GOBIN`에 표시된 디렉터리에 실행 파일을 설치합니다.
 값이 비어 있으면 `go env GOPATH`의 첫 번째 경로 아래 `bin`을 확인하세요.
-해당 디렉터리를 PATH에 추가한 뒤 [CLI 버전 확인](#cli-버전-확인)을 따릅니다.
+해당 디렉터리를 PATH에 추가한 뒤 [CLI 버전 확인](#cli-%EB%B2%84%EC%A0%84-%ED%99%95%EC%9D%B8)을 따릅니다.
 
----
+______________________________________________________________________
 
 ### 방법 2: 소스에서 빌드
 
@@ -71,13 +71,14 @@ make install  # $GOPATH/bin에 설치
 대상 OS와 아키텍처별 바이너리는 `make build-all`로 생성합니다.
 지원 대상과 출력 경로는 [빌드 규칙](../../.make/build.mk)을 참고하세요.
 
----
+______________________________________________________________________
 
 ### 방법 3: 바이너리 다운로드
 
 GitHub Releases에서 미리 빌드된 바이너리를 다운로드할 수 있습니다.
 
 **Linux (x86_64)**:
+
 ```bash
 # 다운로드
 curl -LO https://github.com/Gizzahub/gzh-cli-quality/releases/latest/download/gz-quality-linux-amd64
@@ -93,6 +94,7 @@ gz-quality --help
 ```
 
 **macOS (Intel)**:
+
 ```bash
 # 다운로드
 curl -LO https://github.com/Gizzahub/gzh-cli-quality/releases/latest/download/gz-quality-darwin-amd64
@@ -108,6 +110,7 @@ gz-quality --help
 ```
 
 **macOS (Apple Silicon)**:
+
 ```bash
 # 다운로드
 curl -LO https://github.com/Gizzahub/gzh-cli-quality/releases/latest/download/gz-quality-darwin-arm64
@@ -123,6 +126,7 @@ gz-quality --help
 ```
 
 **Windows (PowerShell)**:
+
 ```powershell
 # 다운로드
 Invoke-WebRequest -Uri "https://github.com/Gizzahub/gzh-cli-quality/releases/latest/download/gz-quality-windows-amd64.exe" -OutFile "gz-quality.exe"
@@ -134,7 +138,7 @@ Move-Item gz-quality.exe C:\Windows\System32\
 gz-quality --help
 ```
 
----
+______________________________________________________________________
 
 ### 방법 4: Docker
 
@@ -169,7 +173,7 @@ services:
 docker-compose run --rm quality run
 ```
 
----
+______________________________________________________________________
 
 ## 품질 도구 설치
 
@@ -192,7 +196,7 @@ gz-quality install --language Python
 gz-quality install --all
 ```
 
----
+______________________________________________________________________
 
 ### Go 도구
 
@@ -233,7 +237,7 @@ Move-Item golangci-lint.exe $env:GOPATH\bin\
 golangci-lint --version
 ```
 
----
+______________________________________________________________________
 
 ### Python 도구
 
@@ -292,7 +296,7 @@ export PATH="$HOME/.local/bin:$PATH"
 pipx ensurepath
 ```
 
----
+______________________________________________________________________
 
 ### JavaScript/TypeScript 도구
 
@@ -359,7 +363,7 @@ npm install --save-dev typescript
 tsc --version
 ```
 
----
+______________________________________________________________________
 
 ### Rust 도구
 
@@ -402,7 +406,7 @@ rustup component add clippy
 cargo clippy --version
 ```
 
----
+______________________________________________________________________
 
 ## 설치 확인
 
@@ -426,16 +430,17 @@ go version -m "$(command -v gz-quality)"
 
 `gz-quality version`은 설치된 린터와 포매터 등 관리 대상 도구의 버전을 표시합니다.
 
----
+______________________________________________________________________
 
 ## 문제 해결
 
 ### "gz-quality: command not found"
 
-Go Install로 설치했다면 [실행 파일 이름](#gz-quality-설치)이 `quality`인지 먼저 확인합니다.
+Go Install로 설치했다면 [실행 파일 이름](#gz-quality-%EC%84%A4%EC%B9%98)이 `quality`인지 먼저 확인합니다.
 실행 파일 디렉터리가 PATH에 없다면 다음과 같이 추가합니다.
 
 **해결**:
+
 ```bash
 # Bash 또는 Zsh에서 Go Install 경로를 현재 세션에 추가
 bin_dir=$(go env GOBIN)
@@ -446,7 +451,7 @@ fi
 export PATH="$bin_dir:$PATH"
 ```
 
----
+______________________________________________________________________
 
 ### "go: command not found"
 
@@ -455,21 +460,24 @@ export PATH="$bin_dir:$PATH"
 **해결**:
 
 **macOS**:
+
 ```bash
 brew install go
 ```
 
 **Linux (Ubuntu/Debian)**:
+
 ```bash
 sudo apt update
 sudo apt install golang-go
 ```
 
 **Windows**:
-1. https://go.dev/dl/ 에서 설치 프로그램 다운로드
-2. 설치 후 시스템 재시작
 
----
+1. https://go.dev/dl/ 에서 설치 프로그램 다운로드
+1. 설치 후 시스템 재시작
+
+______________________________________________________________________
 
 ### 도구가 감지되지 않음
 
@@ -493,7 +501,7 @@ echo $PATH
 go install mvdan.cc/gofumpt@latest
 ```
 
----
+______________________________________________________________________
 
 ### 권한 오류 (Permission denied)
 
@@ -502,6 +510,7 @@ go install mvdan.cc/gofumpt@latest
 **해결**:
 
 **Linux/macOS**:
+
 ```bash
 # 사용자 디렉토리에 설치 (sudo 불필요)
 # Go 도구는 $GOPATH/bin에 자동 설치됨
@@ -515,16 +524,18 @@ export PATH=~/.npm-global/bin:$PATH
 ```
 
 **Windows**:
+
 - PowerShell을 관리자 권한으로 실행
 - 또는 사용자 디렉토리에 설치
 
----
+______________________________________________________________________
 
 ### macOS "개발자를 확인할 수 없음" 오류
 
 **원인**: macOS Gatekeeper 보안
 
 **해결**:
+
 ```bash
 # 1. 바이너리 실행 권한 부여
 xattr -d com.apple.quarantine /usr/local/bin/gz-quality
@@ -532,13 +543,14 @@ xattr -d com.apple.quarantine /usr/local/bin/gz-quality
 # 2. 또는 시스템 환경설정에서 "보안 및 개인 정보 보호" → "일반" → "확인 없이 열기"
 ```
 
----
+______________________________________________________________________
 
 ### Docker 관련 문제
 
 **문제**: "Cannot connect to Docker daemon"
 
 **해결**:
+
 ```bash
 # Docker 실행 확인
 docker ps
@@ -552,14 +564,14 @@ sudo systemctl start docker
 sudo usermod -aG docker $USER
 ```
 
----
+______________________________________________________________________
 
 ## 업그레이드
 
 ### gz-quality 업그레이드
 
-[설치 방법](#gz-quality-설치)에 따라 원하는 릴리스 태그로 다시 설치하고
-[CLI 버전](#cli-버전-확인)을 확인합니다. 소스 빌드는 대상 리비전에서 `make install`을 실행합니다.
+[설치 방법](#gz-quality-%EC%84%A4%EC%B9%98)에 따라 원하는 릴리스 태그로 다시 설치하고
+[CLI 버전](#cli-%EB%B2%84%EC%A0%84-%ED%99%95%EC%9D%B8)을 확인합니다. 소스 빌드는 대상 리비전에서 `make install`을 실행합니다.
 
 ### 품질 도구 업그레이드
 
@@ -578,7 +590,7 @@ npm update -g prettier eslint typescript     # Node 도구
 rustup update                                # Rust 도구
 ```
 
----
+______________________________________________________________________
 
 ## 제거
 
@@ -615,17 +627,17 @@ npm uninstall -g prettier eslint typescript
 rustup component remove rustfmt clippy
 ```
 
----
+______________________________________________________________________
 
 ## 다음 단계
 
 설치가 완료되었습니다! 이제 다음 단계로 진행하세요:
 
 1. **[빠른 시작 가이드](./00-quick-start.md)** - 첫 실행 및 기본 사용법
-2. **[설정 가이드](./03-configuration.md)** - 프로젝트 맞춤 설정
-3. **[사용 예제](./02-examples.md)** - 실전 워크플로우 패턴
-4. **[CI/CD 통합](../integration/CI_INTEGRATION.md)** - 자동화 설정
+1. **[설정 가이드](./03-configuration.md)** - 프로젝트 맞춤 설정
+1. **[사용 예제](./02-examples.md)** - 실전 워크플로우 패턴
+1. **[CI/CD 통합](../integration/CI_INTEGRATION.md)** - 자동화 설정
 
----
+______________________________________________________________________
 
 **문제가 계속되면**: [문제 해결 가이드](./05-troubleshooting.md) 또는 [GitHub Issues](https://github.com/Gizzahub/gzh-cli-quality/issues) 참조

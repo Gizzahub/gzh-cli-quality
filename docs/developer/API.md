@@ -14,16 +14,16 @@ gz-quality run [flags]
 
 | 플래그          | 단축 | 타입     | 기본값 | 설명                               |
 | --------------- | ---- | -------- | ------ | ---------------------------------- |
-| `--files`       | `-f` | []string | []     | 특정 파일들만 처리                 |
+| `--files`       | -    | []string | []     | 특정 파일들만 처리                 |
 | `--fix`         | `-x` | bool     | false  | 자동 수정 적용                     |
 | `--format-only` | -    | bool     | false  | 포매팅만 실행                      |
 | `--lint-only`   | -    | bool     | false  | 린팅만 실행                        |
 | `--workers`     | `-w` | int      | CPU 수 | 병렬 워커 수                       |
 | `--extra-args`  | -    | []string | []     | 도구에 전달할 추가 인수            |
 | `--dry-run`     | -    | bool     | false  | 실행하지 않고 계획만 표시          |
-| `--verbose`     | `-v` | bool     | false  | 상세 출력                          |
+| `--details`     | -    | bool     | false  | 상세 출력                          |
 | `--report`      | -    | string   | ""     | 리포트 형식 (json, html, markdown) |
-| `--output`      | -    | string   | ""     | 리포트 출력 경로                   |
+| `--output-file` | -    | string   | ""     | 리포트 출력 경로                   |
 | `--staged`      | -    | bool     | false  | Git staged 파일만                  |
 | `--changed`     | -    | bool     | false  | 변경된 파일만                      |
 | `--since`       | -    | string   | ""     | 특정 커밋 이후 파일                |
@@ -32,7 +32,7 @@ gz-quality run [flags]
 
 ```bash
 gz-quality run --staged --fix
-gz-quality run --since main --report json --output report.json
+gz-quality run --since main --report json --output-file report.json
 gz-quality run --format-only --workers 8
 ```
 
@@ -65,19 +65,12 @@ ______________________________________________________________________
 gz-quality init [flags]
 ```
 
-**플래그**:
-
-| 플래그     | 타입   | 기본값           | 설명               |
-| ---------- | ------ | ---------------- | ------------------ |
-| `--force`  | bool   | false            | 기존 파일 덮어쓰기 |
-| `--output` | string | ".gzquality.yml" | 출력 파일 경로     |
+현재 디렉터리에 `.gzquality.yml`을 생성합니다.
 
 **예시**:
 
 ```bash
 gz-quality init
-gz-quality init --force
-gz-quality init --output custom-quality.yml
 ```
 
 ______________________________________________________________________
@@ -90,12 +83,7 @@ ______________________________________________________________________
 gz-quality analyze [flags]
 ```
 
-**플래그**:
-
-| 플래그      | 타입 | 기본값 | 설명           |
-| ----------- | ---- | ------ | -------------- |
-| `--verbose` | bool | false  | 상세 분석 결과 |
-| `--json`    | bool | false  | JSON 형식 출력 |
+분석 결과는 텍스트로 표시합니다.
 
 **출력 예시**:
 
@@ -192,11 +180,7 @@ ______________________________________________________________________
 gz-quality version [flags]
 ```
 
-**플래그**:
-
-| 플래그   | 타입 | 기본값 | 설명           |
-| -------- | ---- | ------ | -------------- |
-| `--json` | bool | false  | JSON 형식 출력 |
+버전은 텍스트로 표시합니다.
 
 **출력 예시**:
 

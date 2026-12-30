@@ -1,5 +1,7 @@
 # gzh-cli-quality - Context for LLMs
 
+Use `gz-quality list` for structured output. Agents get compact JSON automatically. Use `--json` for the full document or `--llm` to request the agent view explicitly. For report files use `gz-quality check --report json --output-file report.json`.
+
 ## Overview
 
 **gzh-cli-quality** is a multi-language code quality tool orchestrator written in Go.
@@ -123,20 +125,20 @@ gz-quality list [flags]          # List available tools
 
 ### Key Flags
 
-| Flag                | Type   | Description                                               |
-| ------------------- | ------ | --------------------------------------------------------- |
-| `--staged`          | bool   | Process Git staged files only                             |
-| `--changed`         | bool   | Process all changed files (staged + modified + untracked) |
-| `--since <ref>`     | string | Process files changed since commit reference              |
-| `--fix, -x`         | bool   | Apply auto-fixes from tools                               |
-| `--format-only`     | bool   | Run formatters only                                       |
-| `--lint-only`       | bool   | Run linters only                                          |
-| `--workers, -w <n>` | int    | Number of parallel workers (default: CPU count)           |
-| `--dry-run`         | bool   | Show execution plan without running                       |
-| `--verbose, -v`     | bool   | Enable verbose output                                     |
-| `--report <format>` | string | Generate report (json, html, markdown)                    |
-| `--output <path>`   | string | Report output path                                        |
-| `--files <pattern>` | string | Specific file pattern to process                          |
+| Flag                   | Type   | Description                                               |
+| ---------------------- | ------ | --------------------------------------------------------- |
+| `--staged`             | bool   | Process Git staged files only                             |
+| `--changed`            | bool   | Process all changed files (staged + modified + untracked) |
+| `--since <ref>`        | string | Process files changed since commit reference              |
+| `--fix, -x`            | bool   | Apply auto-fixes from tools                               |
+| `--format-only`        | bool   | Run formatters only                                       |
+| `--lint-only`          | bool   | Run linters only                                          |
+| `--workers, -w <n>`    | int    | Number of parallel workers (default: CPU count)           |
+| `--dry-run`            | bool   | Show execution plan without running                       |
+| `--details`            | bool   | Enable verbose output                                     |
+| `--report <format>`    | string | Generate report (json, html, markdown)                    |
+| `--output-file <path>` | string | Report output path                                        |
+| `--files <pattern>`    | string | Specific file pattern to process                          |
 
 ### Exit Codes
 
@@ -559,17 +561,17 @@ gz-quality check --staged
 
 ```bash
 # Check files changed since main branch
-gz-quality check --since main --report json --output pr-report.json
+gz-quality check --since main --report json --output-file pr-report.json
 ```
 
 ### Use Case 3: Full Project Audit
 
 ```bash
 # Run all tools on entire project
-gz-quality run --verbose
+gz-quality run --details
 
 # Generate comprehensive report
-gz-quality check --report html --output quality-report.html
+gz-quality check --report html --output-file quality-report.html
 ```
 
 ### Use Case 4: Specific Language Check
@@ -619,7 +621,7 @@ ______________________________________________________________________
 
 - Verify YAML syntax: `yamllint .gzquality.yml`
 - Check indentation (2 spaces)
-- Use `--dry-run --verbose` to debug
+- Use `--dry-run --details` to debug
 
 ______________________________________________________________________
 

@@ -174,7 +174,7 @@ ______________________________________________________________________
 #### FR-5.1: JSON 리포트
 
 ```
-조건: --report json --output <path>
+조건: --report json --output-file <path>
 출력 형식:
 {
   "summary": { "total": int, "passed": int, "failed": int },
@@ -192,7 +192,7 @@ ______________________________________________________________________
 #### FR-5.2: HTML 리포트
 
 ```
-조건: --report html --output <path>
+조건: --report html --output-file <path>
 출력: 시각화된 HTML 리포트
 포함: 요약, 도구별 결과, 이슈 목록
 ```
@@ -200,7 +200,7 @@ ______________________________________________________________________
 #### FR-5.3: Markdown 리포트
 
 ```
-조건: --report markdown --output <path>
+조건: --report markdown --output-file <path>
 출력: GitHub/GitLab 호환 마크다운
 용도: PR 코멘트, 문서화
 ```
@@ -365,7 +365,7 @@ ______________________________________________________________________
 #### NFR-3.3: 상세 출력
 
 ```
-조건: --verbose 또는 -v 플래그
+조건: --details 플래그
 출력: 개별 파일 처리 상태, 도구 명령어, 원본 출력
 ```
 
@@ -456,7 +456,7 @@ gz-quality <command> [subcommand] [flags] [args]
 
 - 단축형: -x (단일 문자)
 - 장문형: --fix (전체 이름)
-- Boolean: --verbose (true), --no-color (false)
+- Boolean: --details (true), --no-color (false)
 - 값 전달: --workers=4 또는 --workers 4
 
 #### IR-1.3: 종료 코드

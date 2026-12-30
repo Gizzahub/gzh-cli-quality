@@ -1,5 +1,7 @@
 # Capabilities Reference
 
+Use `gz-quality list` for structured output. Agents get compact JSON automatically. Use `--json` for the full document or `--llm` to request the agent view explicitly. For report files use `gz-quality check --report json --output-file report.json`.
+
 Comprehensive reference of all capabilities provided by gzh-cli-quality.
 
 ______________________________________________________________________
@@ -27,7 +29,7 @@ ______________________________________________________________________
 
 ```bash
 gz-quality run
-gz-quality run --verbose
+gz-quality run --details
 gz-quality run --dry-run  # Preview without executing
 ```
 
@@ -219,7 +221,7 @@ gz-quality check --staged
 gz-quality check --since main
 
 # Generate report
-gz-quality check --report json --output report.json
+gz-quality check --report json --output-file report.json
 ```
 
 **Exit Codes**:
@@ -337,12 +339,6 @@ ______________________________________________________________________
 ```bash
 # Basic analysis
 gz-quality analyze
-
-# Verbose output
-gz-quality analyze --verbose
-
-# JSON output
-gz-quality analyze --json
 ```
 
 **Output**:
@@ -401,12 +397,6 @@ ______________________________________________________________________
 ```bash
 # Generate config
 gz-quality init
-
-# Overwrite existing
-gz-quality init --force
-
-# Custom output path
-gz-quality init --output custom-config.yml
 ```
 
 **Generated File** (`.gzquality.yml`):
@@ -539,9 +529,6 @@ ______________________________________________________________________
 ```bash
 # Basic version
 gz-quality version
-
-# JSON output
-gz-quality version --json
 ```
 
 **Output**:
@@ -670,7 +657,7 @@ ______________________________________________________________________
 gz-quality run --dry-run
 
 # With verbose output
-gz-quality run --dry-run --verbose
+gz-quality run --dry-run --details
 ```
 
 **Output**:
@@ -717,7 +704,7 @@ ______________________________________________________________________
 
 **Formats**: `json`, `html`, `markdown`
 
-**Output Flag**: `--output <path>`
+**Output Flag**: `--output-file <path>`
 
 **Use Cases**:
 
@@ -729,13 +716,13 @@ ______________________________________________________________________
 
 ```bash
 # JSON report
-gz-quality check --report json --output quality-report.json
+gz-quality check --report json --output-file quality-report.json
 
 # HTML report
-gz-quality check --report html --output quality-report.html
+gz-quality check --report html --output-file quality-report.html
 
 # Markdown report
-gz-quality check --report markdown --output quality-report.md
+gz-quality check --report markdown --output-file quality-report.md
 ```
 
 **JSON Report Structure**:
@@ -794,7 +781,7 @@ ______________________________________________________________________
 
 ### 17. Verbose Output
 
-**Flag**: `--verbose, -v`
+**Flag**: `--details`
 
 **Description**: Enable detailed logging
 
@@ -807,7 +794,7 @@ ______________________________________________________________________
 **Example**:
 
 ```bash
-gz-quality run --verbose
+gz-quality run --details
 gz-quality run -v
 ```
 
@@ -989,7 +976,7 @@ jobs:
       - name: Generate Report
         if: always()
         run: |
-          quality check --report json --output quality-report.json
+          quality check --report json --output-file quality-report.json
 
       - name: Upload Report
         if: always()

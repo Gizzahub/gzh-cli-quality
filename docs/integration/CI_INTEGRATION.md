@@ -3,7 +3,7 @@
 `gzh-cli-quality`를 다양한 CI/CD 플랫폼에 통합하는 방법을 안내합니다.
 
 이 문서의 Go 설치 예제는 `gz-quality` 실행 파일을 제공하는 `v0.1.1`에 고정되어 있습니다.
-다른 태그를 선택할 때는 [설치 가이드](../user/01-installation.md#gz-quality-설치)에서 패키지 경로와 실행 파일 이름을 함께 확인하세요.
+다른 태그를 선택할 때는 [설치 가이드](../user/01-installation.md#gz-quality-%EC%84%A4%EC%B9%98)에서 패키지 경로와 실행 파일 이름을 함께 확인하세요.
 
 ## 목차
 
@@ -88,7 +88,7 @@ jobs:
         run: go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.1
 
       - name: Run quality check
-        run: gz-quality check --report json --output quality-report.json
+        run: gz-quality check --report json --output-file quality-report.json
 
       - name: Upload quality report
         if: always()
@@ -135,7 +135,7 @@ steps:
   id: quality
   continue-on-error: true
   run: |
-    gz-quality check --report markdown --output quality-report.md
+    gz-quality check --report markdown --output-file quality-report.md
     cat quality-report.md >> $GITHUB_STEP_SUMMARY
 
 - name: Comment PR
@@ -197,7 +197,7 @@ quality-check:
     - go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@${GZQ_VERSION}
     - export PATH=$PATH:$(go env GOPATH)/bin
   script:
-    - gz-quality check --report json --output quality-report.json
+    - gz-quality check --report json --output-file quality-report.json
   artifacts:
     reports:
       codequality: quality-report.json
@@ -251,7 +251,7 @@ jobs:
       - run:
           name: Run quality check
           command: |
-            gz-quality check --report json --output /tmp/quality-report.json
+            gz-quality check --report json --output-file /tmp/quality-report.json
       - store_artifacts:
           path: /tmp/quality-report.json
           destination: quality-report
@@ -298,7 +298,7 @@ pipeline {
 
         stage('Quality Check') {
             steps {
-                sh 'gz-quality check --report json --output quality-report.json'
+                sh 'gz-quality check --report json --output-file quality-report.json'
             }
         }
 
@@ -469,7 +469,7 @@ services:
     command: >
       sh -c "
         go install github.com/Gizzahub/gzh-cli-quality/cmd/gz-quality@v0.1.1 &&
-        /go/bin/gz-quality check --report json --output quality-report.json
+        /go/bin/gz-quality check --report json --output-file quality-report.json
       "
 
 volumes:
@@ -576,7 +576,7 @@ gz-quality check --staged
 
 ```bash
 # CI에서 JSON 리포트 생성
-gz-quality check --report json --output quality-report.json
+gz-quality check --report json --output-file quality-report.json
 
 # 아티팩트로 저장
 # GitHub Actions: uses: actions/upload-artifact
@@ -601,7 +601,7 @@ quality-check:
 ### 4. 도구 버전 고정
 
 CI에서는 프로젝트에서 검증한 릴리스 태그를 고정합니다.
-캐시를 복원한 경우에도 [CLI 버전 확인](../user/01-installation.md#cli-버전-확인) 절차에 따라
+캐시를 복원한 경우에도 [CLI 버전 확인](../user/01-installation.md#cli-%EB%B2%84%EC%A0%84-%ED%99%95%EC%9D%B8) 절차에 따라
 실행 파일의 `mod` 행과 지정한 태그를 대조합니다.
 
 ______________________________________________________________________
@@ -693,7 +693,7 @@ jobs:
           gz-quality check \
             --since origin/${{ github.base_ref }} \
             --report markdown \
-            --output quality-report.md
+            --output-file quality-report.md
 
       - name: Comment PR with results
         if: always()
@@ -856,7 +856,7 @@ jobs:
         if: github.ref != 'refs/heads/main'
         continue-on-error: true
         run: |
-          gz-quality check --report markdown --output quality-report.md
+          gz-quality check --report markdown --output-file quality-report.md
           echo "⚠️ Quality check completed with warnings" >> $GITHUB_STEP_SUMMARY
           cat quality-report.md >> $GITHUB_STEP_SUMMARY
 
@@ -864,7 +864,7 @@ jobs:
       - name: Run quality check (strict mode)
         if: github.ref == 'refs/heads/main'
         run: |
-          gz-quality check --report markdown --output quality-report.md
+          gz-quality check --report markdown --output-file quality-report.md
 
       - name: Fail on issues
         if: github.ref == 'refs/heads/main'
