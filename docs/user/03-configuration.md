@@ -52,6 +52,7 @@ gz-quality init
 ```
 
 **생성되는 내용**:
+
 - 감지된 언어 기반 도구 설정
 - 프로젝트 구조에 맞는 제외 패턴
 - 권장 기본값
@@ -66,7 +67,7 @@ vim .gzquality.yml
 touch .gzquality.yml
 ```
 
----
+______________________________________________________________________
 
 ## 전역 설정
 
@@ -91,6 +92,7 @@ default_workers: 1
 ```
 
 **권장값**:
+
 - 개발 환경: CPU 코어 수
 - CI/CD: 4-8
 - 저사양: 2
@@ -113,11 +115,12 @@ timeout: "2m"
 **형식**: `"<숫자><단위>"` (단위: `s`, `m`, `h`)
 
 **권장값**:
+
 - 로컬 개발: 5-10분
 - CI/CD: 15-30분
 - Pre-commit: 1-2분
 
----
+______________________________________________________________________
 
 ## 도구별 설정
 
@@ -183,6 +186,7 @@ tools:
 ```
 
 **권장 우선순위**:
+
 - 10: 포매터 (gofumpt, black, prettier, rustfmt)
 - 7: 포매터+린터 (ruff)
 - 5: 린터 (golangci-lint, eslint, clippy)
@@ -205,6 +209,7 @@ tools:
 ```
 
 **자동 감지**: 설정하지 않으면 도구의 기본 위치에서 자동 탐색
+
 - golangci-lint: `.golangci.yml`, `.golangci.yaml`
 - prettier: `.prettierrc`, `.prettierrc.json`, `prettier.config.js`
 - eslint: `.eslintrc.js`, `.eslintrc.json`
@@ -260,7 +265,7 @@ tools:
     timeout: "30s"
 ```
 
----
+______________________________________________________________________
 
 ## 언어별 설정
 
@@ -348,7 +353,7 @@ languages:
       - .rs
 ```
 
----
+______________________________________________________________________
 
 ## 파일 필터링
 
@@ -406,6 +411,7 @@ exclude:
 ```
 
 **패턴 문법**:
+
 - `*`: 임의의 문자열 (슬래시 제외)
 - `**`: 임의의 디렉토리 (슬래시 포함)
 - `?`: 임의의 단일 문자
@@ -458,7 +464,7 @@ include:
   - "models/*.generated.ts"  # 이 디렉토리는 검사
 ```
 
----
+______________________________________________________________________
 
 ## 실전 예제
 
@@ -632,7 +638,7 @@ exclude:
   - "services/*/testdata/**"  # 모든 서비스의 testdata
 ```
 
----
+______________________________________________________________________
 
 ## 고급 설정
 
@@ -656,6 +662,7 @@ tools:
 ```
 
 **사용법**:
+
 ```bash
 # CI에서
 gz-quality check --config .gzquality.ci.yml --since main
@@ -675,6 +682,7 @@ gz-quality check --config .gzquality.ci.yml --since main
 ```
 
 **Pre-commit 예**:
+
 ```yaml
 # .gzquality.precommit.yml
 default_workers: 4
@@ -732,7 +740,7 @@ exclude:
     pip install black==24.1.0 ruff==0.1.14
 ```
 
----
+______________________________________________________________________
 
 ## 설정 검증
 
@@ -766,13 +774,14 @@ gz-quality run --details
 gz-quality tool gofumpt --dry-run --details
 ```
 
----
+______________________________________________________________________
 
 ## 마이그레이션
 
 ### 기존 도구에서 마이그레이션
 
 **pre-commit에서**:
+
 ```yaml
 # .pre-commit-config.yaml → .gzquality.yml
 
@@ -791,6 +800,7 @@ tools:
 ```
 
 **Make에서**:
+
 ```makefile
 # Makefile → .gzquality.yml
 
@@ -806,7 +816,7 @@ lint:
 # 이후 (gz-quality run 하나로 통합)
 ```
 
----
+______________________________________________________________________
 
 ## 설정 예제 저장소
 
@@ -817,7 +827,7 @@ lint:
 - **React 앱**: `examples/react-app/.gzquality.yml`
 - **모노레포**: `examples/monorepo/.gzquality.yml`
 
----
+______________________________________________________________________
 
 ## 다음 단계
 
@@ -826,6 +836,6 @@ lint:
 - **[Pre-commit Hooks](../integration/PRE_COMMIT_HOOKS.md)** - 커밋 전 자동 검사
 - **[문제 해결](./05-troubleshooting.md)** - 설정 관련 문제 해결
 
----
+______________________________________________________________________
 
 **설정 예제가 더 필요하면**: [GitHub Issues](https://github.com/Gizzahub/gzh-cli-quality/issues)에 프로젝트 유형을 알려주세요!
