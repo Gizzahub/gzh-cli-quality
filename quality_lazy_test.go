@@ -216,3 +216,25 @@ func TestQualityLazyOperationRetainsCacheAndErrors(t *testing.T) {
 	cancel()
 	captureReleaseOutput(t, func() { require.ErrorIs(t, command.ExecuteContext(ctx), context.Canceled) })
 }
+
+func TestListDocumentsWithoutCache(t *testing.T) {
+	home := t.TempDir()
+	t.Chdir(home)
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+	require.NoError(t, os.WriteFile(filepath.Join(home, ".cache"), []byte("not a directory"), 0o600))
+	var reference string
+	for _, args := range [][]string{{"--json"}, {"--json", "--compact"}, {"--summary"}, {"--llm"}} {
+		cmd := NewQualityCmd()
+		var out bytes.Buffer
+		cmd.SetOut(&out)
+		cmd.SetArgs(append([]string{"list"}, args...))
+		extra := captureReleaseOutput(t, func() { require.NoError(t, cmd.Execute()) })
+		require.Empty(t, extra)
+		require.True(t, json.Valid(out.Bytes()))
+		if reference == "" {
+			reference = out.String()
+		}
+		require.JSONEq(t, reference, out.String())
+	}
+}

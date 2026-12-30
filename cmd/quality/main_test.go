@@ -125,7 +125,7 @@ func TestAnalyzeCommand_Exists(t *testing.T) {
 
 func TestListCommand_Exists(t *testing.T) {
 	cmd := quality.NewQualityCmd()
-	listCmd, _, err := cmd.Find([]string{"list"})
+	listCmd, _, err := cmd.Find([]string{"list", "--output", "text"})
 	assert.NoError(t, err)
 	assert.NotNil(t, listCmd)
 	assert.Equal(t, "list", listCmd.Name())
@@ -208,7 +208,7 @@ func TestListCommand_Execute(t *testing.T) {
 	r, w, _ := os.Pipe()
 	os.Stdout = w
 
-	cmd.SetArgs([]string{"list"})
+	cmd.SetArgs([]string{"list", "--output", "text"})
 	err := cmd.Execute()
 
 	w.Close()

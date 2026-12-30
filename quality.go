@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -176,7 +177,7 @@ func NewEmbeddedCmd() *cobra.Command {
 	cmd.AddCommand(manager.newInstallCmd())
 	cmd.AddCommand(manager.newUpgradeCmd())
 	cmd.AddCommand(manager.newVersionCmd())
-	cmd.AddCommand(manager.newListCmd())
+
 	toolCmd := manager.newToolCmd()
 	cmd.AddCommand(toolCmd)
 
@@ -186,6 +187,8 @@ func NewEmbeddedCmd() *cobra.Command {
 
 	// Language-specific subcommands removed - use direct tool commands instead
 	initializeCommandsOnRun(cmd, toolCmd, manager, initialize)
+	// List reads the registry only. Never initialize the project cache here.
+	cmd.AddCommand(manager.newListCmd())
 
 	cli.DeclareTextOutput(cmd)
 	return cmd
@@ -658,6 +661,7 @@ func (m *QualityManager) newListCmd() *cobra.Command {
 			if options.Format != "text" {
 				groups := make(map[string][]map[string]any)
 				for lang, toolList := range groupToolsByLanguage(m.registry.GetTools()) {
+					slices.SortFunc(toolList, func(a, b tools.QualityTool) int { return strings.Compare(a.Name(), b.Name()) })
 					for _, tool := range toolList {
 						groups[lang] = append(groups[lang], map[string]any{"name": tool.Name(), "kind": tool.Type().String(), "available": tool.IsAvailable()})
 					}
